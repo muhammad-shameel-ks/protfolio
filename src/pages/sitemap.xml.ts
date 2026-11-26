@@ -7,7 +7,7 @@ const staticPaths = [
   "/minimal",
   "/privacy",
   "/thanks",
-  "/projects/scentance",
+  "/projects/scentence",
   "/projects/stock-salt",
   "/projects/office-pal",
   "/projects/speehive-social",

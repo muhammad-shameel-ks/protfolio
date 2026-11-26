@@ -12,6 +12,10 @@ export default defineConfig({
     imageService: 'passthrough',
   }),
   site: 'https://shameel.dev',
+  // The brand is Scentence; keep the old misspelled case-study URL working.
+  redirects: {
+    '/projects/scentance': '/projects/scentence',
+  },
   vite: {
     plugins: [tailwindcss()],
     resolve: {

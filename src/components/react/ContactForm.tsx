@@ -1,7 +1,7 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CONTACT_LINKS } from "../../data/site";
+import { SITE } from "../../data/site";
 
 declare global {
   interface Window {
@@ -23,8 +23,40 @@ const TURNSTILE_SITEKEY =
   import.meta.env.PUBLIC_TURNSTILE_SITEKEY ??
   "0x4AAAAAAEX5zQKd01A7oVgm";
 
+const CONTACT_ROWS = [
+  {
+    label: "Email",
+    value: SITE.email,
+    href: `mailto:${SITE.email}`,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "muhammad-shameel-k-s",
+    href: SITE.linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "muhammad-shameel-ks",
+    href: SITE.github,
+    external: true,
+  },
+  {
+    label: "Phone",
+    value: SITE.phone,
+    href: SITE.phoneHref,
+    external: false,
+  },
+  {
+    label: "Location",
+    value: SITE.location,
+    href: null,
+    external: false,
+  },
+];
+
 export default function ContactForm() {
-  const [showNote, setShowNote] = useState(true);
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error" | "rateLimited"
   >("idle");
@@ -94,13 +126,13 @@ export default function ContactForm() {
         }
         throw new Error(data?.error || "Failed to submit");
       }
+
       setStatus("success");
       setFormData({ name: "", email: "", message: "", _honeypot: "" });
       setTurnstileToken(null);
       if (turnstileWidgetId && window.turnstile) {
         window.turnstile.reset(turnstileWidgetId);
       }
-      // Redirect to thank-you page after brief success flash for #4
       setTimeout(() => {
         window.location.href = "/thanks";
       }, 900);
@@ -123,504 +155,359 @@ export default function ContactForm() {
   return (
     <section
       id="contact"
-      className="px-6 md:px-12 lg:px-20 py-24 md:py-32 relative overflow-hidden bg-surface-warm/50"
+      className="border-t border-white/10 bg-terminal text-[#f4f0e8]"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        {/* Left Side — Content + Contact Cards */}
-        <div className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-3 mb-6"
-          >
-            <div className="w-10 h-10 rounded-xl bg-pastel-orange/40 flex items-center justify-center text-orange-600">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M22 2L11 13" />
-                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
-              </svg>
+      <div className="container-page section-pad">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="flex items-baseline gap-3.5">
+              <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-accent-bright">
+                08
+              </span>
+              <span className="mono-label text-[#8e8778]">Contact</span>
             </div>
-            <span className="font-[Silkscreen] text-[16px] text-accent tracking-[0.2em] uppercase font-bold">
-              Chapter 05 — The Connection
-            </span>
-          </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-[1.1] text-fg"
-          >
-            Enough about me. <br />
-            <span className="text-accent">Let's connect.</span>
-          </motion.h2>
+            <h2 className="mt-7 max-w-xl font-sans text-[clamp(2.5rem,4.5vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[#f4f0e8]">
+              Start a{" "}
+              <span className="font-display font-normal italic text-accent-bright">
+                conversation.
+              </span>
+            </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="text-fg-muted text-lg font-light mb-8 max-w-lg leading-relaxed"
-          >
-            I'm always open to discussing new projects, creative ideas, or
-            opportunities to be part of your vision.
-          </motion.p>
+            <p className="mt-6 max-w-md text-[14px] leading-[1.75] text-[#b9b0a1]">
+              Have a project, a role, or a problem worth solving? Tell me what
+              you are working on. I read every message and reply within a day.
+            </p>
 
-          {/* Contact Info - Vertical List */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="space-y-2 mb-8"
-          >
-            {CONTACT_LINKS.map((item, i) => (
-              <motion.a
-                key={item.label}
-                href={item.href || undefined}
-                target={item.href?.startsWith("http") ? "_blank" : undefined}
-                rel={item.href?.startsWith("http") ? "noreferrer" : undefined}
-                whileHover={{ x: 4 }}
-                className={`
-                  group flex items-center gap-4 p-3 rounded-xl border transition-all duration-300
-                  ${
-                    item.href
-                      ? "bg-white border-border hover:border-accent/40 hover:bg-pastel-orange/20 cursor-pointer"
-                      : "bg-surface border-border/50 cursor-default"
-                  }
-                `}
-              >
+            <dl className="mt-10 border-t border-white/10">
+              {CONTACT_ROWS.map((row) => (
                 <div
-                  className={`
-                  w-10 h-10 rounded-lg flex items-center justify-center shrink-0
-                  ${item.color === "green" ? "bg-pastel-green/50 text-green-600" : item.color === "blue" ? "bg-pastel-blue/50 text-blue-600" : item.color === "purple" ? "bg-pastel-purple/50 text-purple-600" : "bg-pastel-orange/50 text-orange-600"}
-                `}
+                  key={row.label}
+                  className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-white/10 py-3.5"
                 >
-                  {item.label === "Phone" && (
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                    </svg>
-                  )}
-                  {item.label === "Email" && (
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  )}
-                  {item.label === "LinkedIn" && (
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-                      <rect x="2" y="9" width="4" height="12" />
-                      <circle cx="4" cy="4" r="2" />
-                    </svg>
-                  )}
-                  {item.label === "Location" && (
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  )}
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="font-[Silkscreen] text-[10px] text-fg-faint tracking-wider uppercase">
-                    {item.label}
-                  </div>
-                  <div className="text-sm font-medium text-fg truncate group-hover:text-accent transition-colors">
-                    {item.value}
-                  </div>
-                </div>
-
-                {/* Arrow for clickable items */}
-                {item.href && (
-                  <motion.div
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 1.5,
-                      delay: i * 0.2,
-                    }}
-                    className="text-fg-faint"
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </motion.div>
-                )}
-              </motion.a>
-            ))}
-          </motion.div>
-
-          {/* Resume Download */}
-          <motion.a
-            href="/resume.pdf"
-            download="Shameel_Resume.pdf"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.25 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="inline-flex items-center gap-2.5 px-5 py-3 bg-fg text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-xl transition-all"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            Download Resume
-          </motion.a>
-        </div>
-
-        {/* Right Side — Form */}
-        <div className="relative">
-          {/* Silly Note + Arrow */}
-          <AnimatePresence>
-            {showNote && (
-              <motion.div
-                initial={{ opacity: 0, y: 10, rotate: -5 }}
-                whileInView={{ opacity: 1, y: 0, rotate: -2 }}
-                exit={{ opacity: 0, scale: 0.9, rotate: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5, duration: 0.6 }}
-                className="absolute -top-20 -left-4 md:-left-8 z-20 pointer-events-auto sm:block"
-              >
-                <div className="bg-pastel-orange/90 backdrop-blur-sm border-2 border-orange-200 p-3 rounded-2xl shadow-lg transform -rotate-2 max-w-[160px] sm:max-w-[200px] relative">
-                  <button
-                    onClick={() => setShowNote(false)}
-                    className="absolute -top-2 -right-2 w-5 h-5 bg-orange-800 text-white rounded-full flex items-center justify-center text-[10px] hover:bg-orange-900 transition-colors cursor-pointer shadow-sm"
-                    aria-label="Dismiss note"
-                  >
-                    ✕
-                  </button>
-                  <p className="font-[Silkscreen] text-[10px] text-orange-800 leading-tight">
-                    This form sends via{" "}
-                    <span className="font-bold underline">Resend</span> directly
-                    to my inbox — no database, email only. I reply within{" "}
-                    <span className="font-bold text-orange-600">12 hours</span>.
-                  </p>
-
-                  {/* Unique Arrow SVG */}
-                  <div className="absolute -bottom-10 right-4 text-orange-400 pointer-events-none">
-                    <svg
-                      width="40"
-                      height="40"
-                      viewBox="0 0 40 40"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 5C5 5 15 5 25 15C35 25 35 35 35 35"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeDasharray="4 4"
-                      />
-                      <path
-                        d="M28 35H35V28"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative z-10 bg-white p-8 md:p-10 rounded-[2.5rem] border border-border shadow-xl shadow-accent/5"
-          >
-            <AnimatePresence mode="wait">
-              {status === "success" ? (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="py-20 text-center"
-                >
-                  <div className="w-20 h-20 bg-pastel-green/50 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
-                    <svg
-                      width="40"
-                      height="40"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-fg mb-2">
-                    Message Received!
-                  </h3>
-                  <p className="text-fg-muted">
-                    I'll get back to you faster than a pod restart.
-                  </p>
-                  <button
-                    onClick={() => setStatus("idle")}
-                    className="mt-8 text-sm font-bold text-accent underline underline-offset-4"
-                  >
-                    Send another?
-                  </button>
-                </motion.div>
-              ) : status === "error" ? (
-                <motion.div
-                  key="error"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="py-20 text-center"
-                >
-                  <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-600">
-                    <svg
-                      width="40"
-                      height="40"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-fg mb-2">
-                    Submission Failed
-                  </h3>
-                  <p className="text-fg-muted">
-                    Something went wrong. Please try again later.
-                  </p>
-                  <button
-                    onClick={() => setStatus("idle")}
-                    className="mt-8 text-sm font-bold text-accent underline underline-offset-4"
-                  >
-                    Try again
-                  </button>
-                </motion.div>
-              ) : status === "rateLimited" ? (
-                <motion.div
-                  key="rateLimited"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="py-20 text-center"
-                >
-                  <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 text-orange-600">
-                    <svg
-                      width="40"
-                      height="40"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-fg mb-2">
-                    You're sending too fast
-                  </h3>
-                  <p className="text-fg-muted">
-                    {retryAfter > 0
-                      ? `Please wait ${retryAfter} second${
-                          retryAfter === 1 ? "" : "s"
-                        } before trying again.`
-                      : "You can try again now."}
-                  </p>
-                  <button
-                    onClick={() => setStatus("idle")}
-                    disabled={retryAfter > 0}
-                    className="mt-8 text-sm font-bold text-accent underline underline-offset-4 disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    {retryAfter > 0
-                      ? `Retrying in ${retryAfter}s...`
-                      : "Try again"}
-                  </button>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={handleSubmit}
-                  className="space-y-6"
-                >
-                  <div className="space-y-2">
-                    <label htmlFor="contact-name" className="text-[14px] font-[Silkscreen] uppercase tracking-wider text-fg-faint ml-1">
-                      Name
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your name"
-                      className="w-full px-6 py-4 rounded-2xl bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-fg-faint text-fg font-medium"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="contact-email" className="text-[14px] font-[Silkscreen] uppercase tracking-wider text-fg-faint ml-1">
-                      Email
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      id="contact-email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="your@email.com"
-                      className="w-full px-6 py-4 rounded-2xl bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-fg-faint text-fg font-medium"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="contact-message" className="text-[14px] font-[Silkscreen] uppercase tracking-wider text-fg-faint ml-1">
-                      Message
-                    </label>
-                    <textarea
-                      required
-                      id="contact-message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      rows={4}
-                      placeholder="What are you looking to build? Budget/timeline helps me reply faster."
-                      className="w-full px-6 py-4 rounded-2xl bg-surface border border-border focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-fg-faint text-fg font-medium resize-none"
-                    ></textarea>
-                  </div>
-
-                  {/* Honeypot — hidden from users, catches bots */}
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="website">Website</label>
-                    <input
-                      type="text"
-                      id="website"
-                      name="_honeypot"
-                      value={formData._honeypot}
-                      onChange={handleChange}
-                      autoComplete="off"
-                      tabIndex={-1}
-                    />
-                  </div>
-
-                  {TURNSTILE_SITEKEY && (
-                    <div className="flex justify-center">
-                      <div ref={turnstileRef} />
-                    </div>
-                  )}
-
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    disabled={status === "submitting"}
-                    className="w-full py-5 bg-accent text-white rounded-2xl font-bold text-sm shadow-lg shadow-accent/20 hover:bg-accent-dark transition-colors flex items-center justify-center gap-3 disabled:opacity-70"
-                  >
-                    {status === "submitting" ? (
-                      <>
-                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
+                  <dt className="mono-label text-[#8e8778]">{row.label}</dt>
+                  <dd className="min-w-0">
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        target={row.external ? "_blank" : undefined}
+                        rel={row.external ? "noreferrer" : undefined}
+                        className="group inline-flex min-w-0 items-baseline gap-2 text-[13.5px] text-[#f4f0e8] transition-colors hover:text-accent-bright"
+                      >
+                        <span className="truncate">{row.value}</span>
                         <svg
-                          width="18"
-                          height="18"
+                          width="10"
+                          height="10"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="2.5"
+                          strokeWidth="1.8"
                           strokeLinecap="round"
                           strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="shrink-0 text-[#8e8778] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-bright"
                         >
-                          <line x1="22" y1="2" x2="11" y2="13" />
-                          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                          <path d="M7 17 17 7" />
+                          <path d="M8 7h9v9" />
                         </svg>
-                        Deploy Message
-                      </>
+                      </a>
+                    ) : (
+                      <span className="text-[13.5px] text-[#b9b0a1]">
+                        {row.value}
+                      </span>
                     )}
-                  </motion.button>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <a
+              href={SITE.resumePath}
+              download={SITE.resumeFilename}
+              className="group mt-8 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#d7cfc1] transition-colors hover:border-accent-bright hover:text-accent-bright"
+            >
+              Download résumé
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-y-0.5"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+            </a>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="bg-paper p-5 text-fg sm:p-6 md:p-8">
+              <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
+                <span className="mono-label text-fg-muted">New message</span>
+                <span className="mono-label text-fg-faint">
+                  Reply within a day
+                </span>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {status === "success" ? (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex min-h-[400px] flex-col justify-center py-8"
+                    aria-live="polite"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center border border-accent text-accent">
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 4.5 4.5L19 6.5" />
+                      </svg>
+                    </span>
+                    <h3 className="mt-7 font-sans text-[2rem] font-semibold leading-tight tracking-[-0.03em] text-fg">
+                      Message sent.
+                    </h3>
+                    <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-fg-muted">
+                      Thank you. I will read it properly and reply within a day.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
+                    >
+                      Send another
+                    </button>
+                  </motion.div>
+                ) : status === "error" ? (
+                  <motion.div
+                    key="error"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex min-h-[400px] flex-col justify-center py-8"
+                    aria-live="polite"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center border border-accent text-accent">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 8v5" />
+                        <path d="M12 17h.01" />
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    <h3 className="mt-7 font-sans text-[2rem] font-semibold leading-tight tracking-[-0.03em] text-fg">
+                      That didn&rsquo;t send.
+                    </h3>
+                    <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-fg-muted">
+                      Something went wrong on the way. Try again, or email me
+                      directly at{" "}
+                      <a href={`mailto:${SITE.email}`} className="text-link">
+                        {SITE.email}
+                      </a>
+                      .
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
+                    >
+                      Try again
+                    </button>
+                  </motion.div>
+                ) : status === "rateLimited" ? (
+                  <motion.div
+                    key="rateLimited"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex min-h-[400px] flex-col justify-center py-8"
+                    aria-live="polite"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center border border-border-dark text-fg-muted">
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                    </span>
+                    <h3 className="mt-7 font-sans text-[2rem] font-semibold leading-tight tracking-[-0.03em] text-fg">
+                      Give it a minute.
+                    </h3>
+                    <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-fg-muted">
+                      {retryAfter > 0
+                        ? `You can send another message in ${retryAfter} second${
+                            retryAfter === 1 ? "" : "s"
+                          }.`
+                        : "You can try again now."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus("idle")}
+                      disabled={retryAfter > 0}
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {retryAfter > 0
+                        ? `Try again in ${retryAfter}s`
+                        : "Try again"}
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-6"
+                  >
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="mono-label text-fg-faint"
+                      >
+                        Name
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        autoComplete="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                        className="mt-1.5 w-full rounded-[2px] border border-border bg-bg/40 px-3 py-2.5 text-[14px] text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-accent focus:ring-1 focus:ring-accent/30"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="mono-label text-fg-faint"
+                      >
+                        Email
+                      </label>
+                      <input
+                        required
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        autoComplete="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="you@company.com"
+                        className="mt-1.5 w-full rounded-[2px] border border-border bg-bg/40 px-3 py-2.5 text-[14px] text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-accent focus:ring-1 focus:ring-accent/30"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="mono-label text-fg-faint"
+                      >
+                        Message
+                      </label>
+                      <textarea
+                        required
+                        id="contact-message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={4}
+                        placeholder="A role, a project, or a problem worth talking through."
+                        className="mt-1.5 w-full resize-none rounded-[2px] border border-border bg-bg/40 px-3 py-2.5 text-[14px] leading-[1.65] text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-accent focus:ring-1 focus:ring-accent/30"
+                      />
+                    </div>
+
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        type="text"
+                        id="website"
+                        name="_honeypot"
+                        value={formData._honeypot}
+                        onChange={handleChange}
+                        autoComplete="off"
+                        tabIndex={-1}
+                      />
+                    </div>
+
+                    {TURNSTILE_SITEKEY && (
+                      <div className="flex justify-center pt-1">
+                        <div ref={turnstileRef} />
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={status === "submitting"}
+                      className="group flex w-full items-center justify-between gap-4 bg-ink px-5 py-4 text-[13px] font-medium text-bg transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60"
+                    >
+                      <span>
+                        {status === "submitting" ? "Sending…" : "Send message"}
+                      </span>
+                      {status === "submitting" ? (
+                        <span
+                          className="h-4 w-4 animate-spin rounded-full border border-bg/30 border-t-bg"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="m13 6 6 6-6 6" />
+                        </svg>
+                      )}
+                    </button>
+
+                    <p className="text-[10.5px] leading-relaxed text-fg-faint">
+                      No database, no newsletter. This goes straight to my
+                      inbox.
+                    </p>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>

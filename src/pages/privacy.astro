@@ -2,58 +2,77 @@
 export const prerender = true;
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-const updated = new Date().toISOString().slice(0,10);
+const updated = new Date().toISOString().slice(0, 10);
 ---
 
-<Layout title="Privacy Policy — Shameel | AI Automation & Full-Stack" description="Privacy policy for shameel.dev — what contact data is collected, how it’s used, and your rights. Resend-only, no database retention.">
-  <main class="px-6 md:px-12 lg:px-20 py-10">
-    <div class="max-w-3xl mx-auto">
-      <Breadcrumbs crumbs={[{label:"Home", href:"/"}, {label:"Privacy Policy"}]} />
-      <div class="mt-8">
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pastel-blue/40 border border-blue-200/40 text-xs font-semibold text-blue-700">Privacy Policy</span>
-        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-fg mt-4">Privacy Policy</h1>
-        <p class="text-sm text-fg-faint mt-2">Last updated: {updated} · shameel.dev</p>
+<Layout title="Privacy Policy — Muhammad Shameel" description="Privacy policy for shameel.dev — what contact data is collected, how it is used, and your rights. Resend-only, no database retention.">
+  <main class="container-page py-8 md:py-10">
+    <div class="mx-auto max-w-3xl">
+      <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
+
+      <header class="mt-12 border-b border-border pb-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Privacy policy</p>
+        <h1 class="mt-5 font-sans text-[clamp(2.3rem,5vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-fg">Your data, briefly.</h1>
+        <p class="mt-4 text-[12.5px] text-fg-faint">Last updated: {updated} · shameel.dev</p>
+      </header>
+
+      <div class="mt-10 space-y-9">
+        <p class="text-[14px] leading-[1.8] text-fg-muted">
+          This is a personal portfolio. I collect as little as possible. Here is the plain version.
+        </p>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">What I collect</h2>
+          <ul class="mt-3 space-y-3 text-[13px] leading-[1.75] text-fg-muted">
+            <li><strong class="font-medium text-fg">Contact form:</strong> the name, email, and message you submit. Sent via <a href="https://resend.com" target="_blank" rel="noreferrer" class="text-link">Resend</a> to <span class="font-mono text-[11.5px]">hi@shameel.dev</span>. No database — email only.</li>
+            <li><strong class="font-medium text-fg">Analytics:</strong> <a href="https://developers.cloudflare.com/analytics/web-analytics/" target="_blank" rel="noreferrer" class="text-link">Cloudflare Web Analytics</a>, which is privacy-first: no cookies, no personal data, no cross-site tracking.</li>
+            <li><strong class="font-medium text-fg">Server logs:</strong> Cloudflare may log IP and user-agent for rate limiting (5 messages / 15 minutes per IP) and abuse prevention. Not used for tracking.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">What I do not collect</h2>
+          <ul class="mt-3 space-y-1.5 text-[13px] leading-[1.75] text-fg-muted">
+            <li>No accounts, passwords, or payment data.</li>
+            <li>No ad trackers, pixels, or GA4.</li>
+            <li>No selling or sharing your contact data with third parties.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">How I use it</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">Only to reply to you. I reply within a day, usually sooner. The email thread stays in my inbox so I can follow up. Ask me to delete it at any time.</p>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">Retention</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">Email-only: the message is forwarded to my inbox and not stored elsewhere. If that changes, this page will reflect the new retention period and the date above will change.</p>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">Your rights</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">Email <a href="mailto:hi@shameel.dev" class="text-link">hi@shameel.dev</a> to request access, correction, or deletion of any message you sent. I will confirm within a day.</p>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">Cookies</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">No cookies are set except strictly necessary ones from Cloudflare for security. No cookie banner is needed for the current setup. If that changes, a banner will appear.</p>
+        </section>
+
+        <section>
+          <h2 class="text-[15px] font-medium text-fg">Contact</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">Data controller: Muhammad Shameel KS, Palakkad, Kerala, India — <a href="mailto:hi@shameel.dev" class="text-link">hi@shameel.dev</a>.</p>
+        </section>
+
+        <section class="border-t border-border pt-6">
+          <h2 class="text-[15px] font-medium text-fg">Changes</h2>
+          <p class="mt-3 text-[13px] leading-[1.75] text-fg-muted">I update this page when the contact backend or analytics changes. The date at the top always reflects the latest version.</p>
+        </section>
       </div>
 
-      <div class="mt-10 prose prose-sm max-w-none prose-headings:text-fg prose-headings:font-bold prose-p:text-fg-muted prose-p:leading-relaxed prose-a:text-accent prose-strong:text-fg prose-li:text-fg-muted bg-white rounded-2xl border border-border p-6 md:p-8">
-        <p>This is a personal portfolio. I take your data seriously even though I collect very little.</p>
-
-        <h2>What I collect</h2>
-        <ul>
-          <li><strong>Contact form</strong>: name, email, and message you submit at <code>/#contact</code>. Sent via <a href="https://resend.com" target="_blank" rel="noreferrer">Resend</a> to <code>hi@shameel.dev</code>. <strong>No database</strong> — I don’t store submissions in PocketBase, Convex, or any DB. Email only.</li>
-          <li><strong>Analytics</strong>: <a href="https://developers.cloudflare.com/analytics/web-analytics/" target="_blank" rel="noreferrer">Cloudflare Web Analytics</a> — privacy-first, no cookies, no personal data, no cross-site tracking. Used only to see which pages are visited.</li>
-          <li><strong>Server logs</strong>: Cloudflare may log IP and user-agent for rate-limiting (5 messages / 15 min per IP) and abuse prevention. Logs are not used for tracking.</li>
-        </ul>
-
-        <h2>What I don’t collect</h2>
-        <ul>
-          <li>No accounts, no passwords, no payment data.</li>
-          <li>No ad trackers, no Facebook Pixel, no GA4.</li>
-          <li>No selling or sharing your contact data with third parties.</li>
-        </ul>
-
-        <h2>How I use contact data</h2>
-        <p>Only to reply to you. I reply within 12 hours (usually same day). I keep the email thread in my Gmail so I can follow up — you can ask me to delete it at any time.</p>
-
-        <h2>Retention</h2>
-        <p>Email-only: the message is forwarded to my Gmail and not stored elsewhere. If I add a lightweight store later (e.g., Cloudflare D1 for a dashboard), this policy will be updated with retention period and you’ll see the change date above.</p>
-
-        <h2>Your rights</h2>
-        <p>Email <a href="mailto:hi@shameel.dev">hi@shameel.dev</a> to request access, correction, or deletion of any message you sent. I’ll confirm within 12 hours.</p>
-
-        <h2>Cookies</h2>
-        <p>This site does not set cookies except strictly necessary ones from Cloudflare for security. No cookie banner is needed for the current setup. If that changes, a banner will appear.</p>
-
-        <h2>Contact</h2>
-        <p>Data controller: Muhammad Shameel KS, Palakkad, Kerala, India — <a href="mailto:hi@shameel.dev">hi@shameel.dev</a>.</p>
-
-        <h2>Changes</h2>
-        <p>I’ll update this page when the contact backend or analytics changes. The date at the top always reflects the latest version.</p>
-      </div>
-
-      <div class="mt-6 text-xs text-fg-faint">
-        Maps adaptation: I’m based in Palakkad, Kerala and work remote worldwide. No street address is shared. See contact card on the <a href="/#contact" class="underline underline-offset-4 hover:text-accent">homepage</a>.
-      </div>
+      <p class="mt-10 text-[11.5px] leading-relaxed text-fg-faint">
+        Based in Palakkad, Kerala. No street address is shared. See the contact details on the <a href="/#contact" class="text-link">homepage</a>.
+      </p>
     </div>
   </main>
 </Layout>

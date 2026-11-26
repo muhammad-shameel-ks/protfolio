@@ -10,17 +10,19 @@ export interface Project {
   subtitle: string;
   description: string;
   funNote: string;
-  tags: { name: string; color: string }[];
+  tags: { name: string }[];
   stackIcons?: string[];
   link: string;
   highlights: string[];
-  cardBg: string;
-  iconColor: string;
   showInternshipBadge?: boolean;
   screenshot?: string;
   isLive?: boolean;
   isWip?: boolean;
   kind?: string;
+  /** Extra outbound links rendered alongside (or instead of) the primary link. */
+  links?: { label: string; href: string }[];
+  /** A static figure drawn in the right rail when there is no screenshot. */
+  figure?: "agent-loop";
 }
 
 export const projects: Project[] = [
@@ -29,24 +31,22 @@ export const projects: Project[] = [
     title: "PALnxt",
     subtitle: "Maritime maintenance platform — Flutter, .NET, React",
     description:
-      "Production maritime PMS I ship at SpeeHive: a Flutter crew app, .NET/C# services and a React/TypeScript web console. Offline-first data capture, approvals, equipment hierarchy, document control and push notifications, used on vessels where the signal drops.",
+      "Production maritime PMS I ship at SpeeHive: a Flutter crew app, .NET/C# services and a React/TypeScript web console. 350+ commits and 136 merged PRs across the three codebases. Offline-first data capture, approvals, equipment hierarchy, document control and push notifications, used on vessels where the signal drops.",
     funNote:
       "Engineers log maintenance at sea with no signal. The app has to cope and the server catches up later.",
     tags: [
-      { name: "Flutter", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: ".NET", color: "bg-pastel-purple/50 text-purple-700" },
+      { name: "Flutter" },
+      { name: "TypeScript" },
+      { name: ".NET" },
     ],
     stackIcons: ["/flutter.svg", "/typescript.svg", "/microsoft-sql-server.svg"],
     link: "https://speehive.com",
     highlights: [
+      "350+ commits · 136 merged PRs across Flutter, .NET and React",
       "Offline-first crew app with a capture queue that replays on reconnect",
-      "Approvals, My Work, equipment hierarchy and RA/WP gated sign-off",
       "Self-hosted CI/CD for iOS + Android releases",
       "Vessel-group domain in .NET/EF Core with tenant isolation",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/25 to-pastel-purple/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     kind: "PRODUCTION",
   },
   {
@@ -58,10 +58,10 @@ export const projects: Project[] = [
     funNote:
       "The agent stops reminding you to post — it just reads your calendar and drafts.",
     tags: [
-      { name: "Flutter", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Dart", color: "bg-pastel-green/50 text-green-700" },
-      { name: "Riverpod", color: "bg-pastel-orange/50 text-orange-700" },
-      { name: "OpenAI", color: "bg-pastel-purple/50 text-purple-700" },
+      { name: "Flutter" },
+      { name: "Dart" },
+      { name: "Riverpod" },
+      { name: "OpenAI" },
     ],
     stackIcons: ["/flutter.svg", "/reactjs.svg"],
     link: "https://github.com/muhammad-shameel-ks/speehive_social",
@@ -70,75 +70,55 @@ export const projects: Project[] = [
       "Clean Architecture + Riverpod",
       "Google / Outlook → LinkedIn automation",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/20 to-pastel-green/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     kind: "AGENTIC APP",
   },
   {
     index: "02",
-    title: "Linear AI Agent",
-    subtitle: "AI agent inside Linear — tool-calling bot that answers from live workspace tools",
+    title: "Agentic layer at SpeeHive",
+    subtitle: "Asana, Linear and Sanity agents",
     description:
-      "An OpenAI-compatible tool-calling agent deployed as a Cloudflare Worker that integrates with Linear, responds to AgentSession webhooks, looks up coordinates/weather/time with live tools, and writes AgentActivity entries.",
+      "An Asana coding agent that retrieves repositories, edits code, and updates development tasks; a tool-calling Linear agent on Cloudflare Workers that handles AgentSession webhooks, calls tools, and writes AgentActivity entries; and a Sanity browser agent that checks specs for QA. Part of the team's three-agent AI layer, in daily use across the SpeeHive development workflow.",
     funNote:
-      "An agent that lives in Linear and answers weather/time questions from your team.",
+      "The agents work where the team already works: they read the issue, do the work, and update the status.",
     tags: [
-      { name: "OpenAI", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "Tool Calling", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Webhooks", color: "bg-pastel-orange/50 text-orange-700" },
-      { name: "Cloudflare Workers", color: "bg-pastel-orange/50 text-orange-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
+      { name: "Python" },
+      { name: "MCP" },
+      { name: "OpenAI" },
+      { name: "Cloudflare Workers" },
+      { name: "TypeScript" },
     ],
-    stackIcons: ["/typescript.svg", "/cloudflare.svg"],
-    link: "https://github.com/muhammad-shameel-ks/speehive-linear-bot",
+    stackIcons: ["/python.svg", "/typescript.svg", "/cloudflare.svg"],
+    link: "/projects/asana-coding-agent",
+    links: [
+      { label: "Asana case study", href: "/projects/asana-coding-agent" },
+      { label: "Linear case study", href: "/projects/linear-ai-agent" },
+      {
+        label: "Linear source",
+        href: "https://github.com/muhammad-shameel-ks/speehive-linear-bot",
+      },
+    ],
     highlights: [
-      "Linear AgentSession webhook integration",
-      "Tool calling: coordinates, weather, local time",
-      "Writes AgentActivity entries",
-      "Zero-maintenance edge hosting on Cloudflare Workers",
+      "Asana: retrieves repos, edits code, and updates the development task",
+      "Linear: AgentSession webhooks drive a tool-calling loop on live tools",
+      "Sanity: an internal spec-QA browser agent; no public repo.",
+      "All three in daily use across the SpeeHive development workflow",
+      "Writes AgentActivity entries back into the Linear session",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-orange/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-orange/40 text-orange-600",
-    kind: "AGENT",
-  },
-  {
-    index: "03",
-    title: "Asana Coding Agent",
-    subtitle: "AI-powered development automation",
-    description:
-      "Built at SpeeHive as a Software Engineer (Agentic Engineer): an AI agent that retrieves repositories, works on code, and automatically updates development tasks from Asana. Public MCP wiring at github.com/muhammad-shameel-ks/asana-agent connects Asana to OpenAI-compatible agents via OAuth/PAT so AI can read tasks and take actions.",
-    funNote: "Built for real work at SpeeHive — the agent does the repo work, you keep the meetings.",
-    tags: [
-      { name: "Python", color: "bg-pastel-yellow/50 text-yellow-700" },
-      { name: "MCP", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "Asana", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "OpenAI", color: "bg-pastel-purple/50 text-purple-700" },
-    ],
-    stackIcons: ["/python.svg"],
-    link: "https://github.com/muhammad-shameel-ks/asana-agent",
-    highlights: [
-      "Retrieves repos and updates Asana tasks automatically",
-      "MCP wiring for OpenAI-compatible agents",
-      "OAuth + PAT auth flows",
-      "Part of agentic development workflow at SpeeHive",
-    ],
-    cardBg: "bg-gradient-to-br from-pastel-yellow/20 to-pastel-green/10",
-    iconColor: "bg-pastel-yellow/40 text-yellow-700",
-    kind: "AGENT",
+    figure: "agent-loop",
   },
   {
     index: "04",
-    title: "Scentance",
+    title: "Scentence",
     subtitle: "Premium Fragrance E-commerce",
     description:
-      "A premium fragrance e-commerce platform built for a client. Live at scentenceparfum.com with real customers and orders.",
+      "A premium fragrance e-commerce platform built for a client. Live at scentenceparfum.in with real customers and orders.",
     funNote:
-      "This isn't a portfolio piece — it's a production business with real revenue.",
+      "A production storefront with real customers, orders, and revenue.",
     tags: [
-      { name: "Next.js 16", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Three.js/R3F", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "Supabase", color: "bg-pastel-green/50 text-green-700" },
+      { name: "Next.js 16" },
+      { name: "TypeScript" },
+      { name: "Three.js/R3F" },
+      { name: "Supabase" },
     ],
     stackIcons: [
       "/nextjs-light.svg",
@@ -146,14 +126,12 @@ export const projects: Project[] = [
       "/supabase.svg",
       "/resend.svg",
     ],
-    link: "https://scentenceparfum.com",
+    link: "https://scentenceparfum.in",
     highlights: [
       "Live production with real customers",
       "3D interactive mesh background",
       "Admin dashboard with order tracking",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-purple/25 to-pastel-pink/10",
-    iconColor: "bg-pastel-purple/40 text-purple-600",
     screenshot: "/projects/scentence.webp",
     isLive: true,
   },
@@ -162,12 +140,12 @@ export const projects: Project[] = [
     title: "Stock Salt",
     subtitle: "Real-time Inventory SaaS",
     description:
-      "Multi-outlet inventory management with real-time sync across all POS terminals.",
-    funNote: "Because spreadsheets shouldn't be the backbone of a business.",
+      "Multi-outlet inventory management with real-time sync across all POS terminals. Eliminates overselling between outlets.",
+    funNote: "Built to replace spreadsheet-based stock tracking across outlets.",
     tags: [
-      { name: "Next.js 15", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Supabase Realtime", color: "bg-pastel-green/50 text-green-700" },
+      { name: "Next.js 15" },
+      { name: "TypeScript" },
+      { name: "Supabase Realtime" },
     ],
     stackIcons: [
       "/nextjs-light.svg",
@@ -181,9 +159,8 @@ export const projects: Project[] = [
       "Centralized master stock management",
       "Revenue analytics dashboard",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/25 to-pastel-green/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     screenshot: "/projects/stock-salt.webp",
+    kind: "PRODUCT",
   },
   {
     index: "06",
@@ -191,11 +168,11 @@ export const projects: Project[] = [
     subtitle: "College Management System",
     description:
       "Replaces paperwork with automated exam seating and administration.",
-    funNote: "Yes, I automated away someone's entire job. They thanked me.",
+    funNote: "Replaced paper exam seating and administrative paperwork with one tool.",
     tags: [
-      { name: "Flutter", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "Supabase", color: "bg-pastel-green/50 text-green-700" },
-      { name: "Riverpod", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "Flutter" },
+      { name: "Supabase" },
+      { name: "Riverpod" },
     ],
     stackIcons: ["/flutter.svg", "/supabase.svg"],
     link: "https://github.com/muhammad-shameel-ks/office_pal",
@@ -204,9 +181,8 @@ export const projects: Project[] = [
       "Print-ready PDF generation",
       "4 role-based dashboards",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-purple/25 to-pastel-pink/10",
-    iconColor: "bg-pastel-purple/40 text-purple-600",
     screenshot: "/projects/office-pal.webp",
+    kind: "APP",
   },
   {
     index: "07",
@@ -217,9 +193,9 @@ export const projects: Project[] = [
     funNote:
       "Making SQL and numbers accessible to everyone — staff use it daily.",
     tags: [
-      { name: "React", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Node.js", color: "bg-pastel-green/50 text-green-700" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Node.js" },
     ],
     stackIcons: [
       "/reactjs.svg",
@@ -234,10 +210,9 @@ export const projects: Project[] = [
       "Solved duplicate-receipt production bug",
       "Simplified UI for non-tech users",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-orange/20 to-pastel-yellow/10",
-    iconColor: "bg-pastel-orange/40 text-orange-600",
     showInternshipBadge: true,
     screenshot: "/projects/ksdc-smart.webp",
+    kind: "GOVT TOOLING",
   },
   {
     index: "08",
@@ -248,9 +223,9 @@ export const projects: Project[] = [
     funNote:
       "I hit a friction point in my daily-driver OS, fixed it, and shared it. 300+ people installed it.",
     tags: [
-      { name: "QML", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Hyprland", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "Linux", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "QML" },
+      { name: "Hyprland" },
+      { name: "Linux" },
     ],
     stackIcons: ["/arch-linux.svg"],
     link: "https://github.com/muhammad-shameel-ks/omarchy-per-monitor-workspaces",
@@ -260,8 +235,6 @@ export const projects: Project[] = [
       "Auto-detected monitor order, zero config",
       "MIT licensed, open source",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-green/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-green/40 text-green-600",
     screenshot: "/projects/omarchy.png",
     kind: "OPEN SOURCE",
   },
@@ -272,12 +245,12 @@ export const projects: Project[] = [
     description:
       "Documented greenfield modernization — formal spec, UX research, approval-workflow domain model, ADR-driven architecture (Azure-native + Next.js), scheduled sweep worker.",
     funNote:
-      "The repo is a spec-first thesis on how to modernize a legacy app without guessing.",
+      "A spec-first modernization: formal requirements, domain model, and ADR-driven architecture.",
     tags: [
-      { name: "Next.js", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "PostgreSQL", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Azure", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "Next.js" },
+      { name: "TypeScript" },
+      { name: "PostgreSQL" },
+      { name: "Azure" },
     ],
     stackIcons: ["/nextjs-light.svg", "/typescript.svg", "/postgresql.svg"],
     link: "https://github.com/muhammad-shameel-ks/expence-hive-modernization",
@@ -286,8 +259,6 @@ export const projects: Project[] = [
       "Approval-workflow domain model",
       "Scheduled sweep worker (ADR-0018)",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-purple/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-purple/40 text-purple-600",
     kind: "ARCHITECTURE",
   },
   {
@@ -295,11 +266,11 @@ export const projects: Project[] = [
     title: "n8n Easy Webhooks",
     subtitle: "Zero-Config Tunneling",
     description: "Auto Cloudflare Tunnel for local n8n development.",
-    funNote: "I was too lazy to configure tunnels manually. So I automated it.",
+    funNote: "Automates Cloudflare Tunnel setup for local n8n development.",
     tags: [
-      { name: "Python", color: "bg-pastel-yellow/50 text-yellow-700" },
-      { name: "Docker", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Cloudflare", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "Python" },
+      { name: "Docker" },
+      { name: "Cloudflare" },
     ],
     stackIcons: ["/python.svg", "/docker-engine.svg", "/cloudflare.svg"],
     link: "https://github.com/muhammad-shameel-ks/n8n-easy-webhook",
@@ -308,8 +279,6 @@ export const projects: Project[] = [
       "Dynamic webhook URL config",
       "Dual CLI + TUI interface",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-green/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-green/40 text-green-600",
   },
   {
     index: "11",
@@ -319,9 +288,9 @@ export const projects: Project[] = [
       "A minimal-resource dictation plugin for Dank Material Shell — records voice, transcribes it with Mistral Voxtral cloud STT, and auto-pastes the transcript into whatever window is focused. Nothing runs at idle.",
     funNote: "Because reaching for the keyboard mid-thought kills the thought.",
     tags: [
-      { name: "QML", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Shell", color: "bg-pastel-green/50 text-green-700" },
-      { name: "Mistral API", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "QML" },
+      { name: "Shell" },
+      { name: "Mistral API" },
     ],
     link: "https://github.com/muhammad-shameel-ks/dms-stt",
     highlights: [
@@ -329,8 +298,6 @@ export const projects: Project[] = [
       "Global toggle bindable to any Hyprland keybind",
       "Cloud STT at $0.003/min instead of a local model hogging RAM",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/20 to-pastel-green/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     kind: "HYPRLAND PLUGIN",
   },
   {
@@ -340,11 +307,11 @@ export const projects: Project[] = [
     description:
       "A Linux-first tool that unifies scattered AI-agent config files (~/.claude.json, ~/.config/opencode, ~/.gemini/config) into a single managed layout via symlinks, so switching between agent CLIs doesn't mean reconfiguring each one from scratch.",
     funNote:
-      "Pre-1.0 and it says so loudly — I'd rather ship an honest work-in-progress than a polished lie.",
+      "Pre-1.0. The README states the limits clearly because it rewrites real configuration files.",
     tags: [
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Linux", color: "bg-pastel-orange/50 text-orange-700" },
-      { name: "CLI", color: "bg-pastel-green/50 text-green-700" },
+      { name: "TypeScript" },
+      { name: "Linux" },
+      { name: "CLI" },
     ],
     link: "https://github.com/muhammad-shameel-ks/unified-agent-control",
     highlights: [
@@ -352,8 +319,6 @@ export const projects: Project[] = [
       "Tested on X11 and Wayland, including Hyprland",
       "Ships its own data-safety warnings — it reads and rewrites real config files",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-orange/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-orange/40 text-orange-600",
     isWip: true,
     kind: "CLI TOOL",
   },
@@ -366,9 +331,9 @@ export const projects: Project[] = [
     funNote:
       "Full-viewport auto-cycling video hero with a mobile static fallback.",
     tags: [
-      { name: "Astro", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "CSS", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Bun", color: "bg-pastel-yellow/50 text-yellow-700" },
+      { name: "Astro" },
+      { name: "CSS" },
+      { name: "Bun" },
     ],
     stackIcons: ["/typescript.svg"],
     link: "https://menma-catering-and-events.vercel.app",
@@ -377,8 +342,6 @@ export const projects: Project[] = [
       "Masonry gallery + testimonials",
       "19-service accordion",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-orange/20 to-pastel-yellow/10",
-    iconColor: "bg-pastel-orange/40 text-orange-600",
     screenshot: "/projects/menma.webp",
     isLive: true,
     kind: "LANDING PAGE",
@@ -389,11 +352,11 @@ export const projects: Project[] = [
     subtitle: "Kerala Seafood Restaurant Landing",
     description:
       "Astro site for a Palakkad restaurant — cinematic hero, signature dish gallery, reviews carousel, contact/location.",
-    funNote: "Seafood photography you could almost smell.",
+    funNote: "A single-page restaurant site built to load fast on mobile.",
     tags: [
-      { name: "Astro", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "CSS", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Bun", color: "bg-pastel-yellow/50 text-yellow-700" },
+      { name: "Astro" },
+      { name: "CSS" },
+      { name: "Bun" },
     ],
     stackIcons: ["/typescript.svg"],
     link: "https://chemmeenz.vercel.app",
@@ -402,8 +365,6 @@ export const projects: Project[] = [
       "Dish gallery + reviews carousel",
       "Responsive single-page",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/20 to-pastel-green/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     screenshot: "/projects/chemmeenz.webp",
     isLive: true,
     kind: "LANDING PAGE",
@@ -417,9 +378,9 @@ export const projects: Project[] = [
     funNote:
       "Native desktop from web tech — with CI that ships real installers.",
     tags: [
-      { name: "Tauri", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "React", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Rust", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "Tauri" },
+      { name: "React" },
+      { name: "Rust" },
     ],
     stackIcons: ["/reactjs.svg", "/typescript.svg"],
     link: "https://github.com/muhammad-shameel-ks/clinic-management",
@@ -428,8 +389,6 @@ export const projects: Project[] = [
       "Automated Win/Linux release pipeline",
       "GitHub Releases per version tag",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-green/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-green/40 text-green-600",
     kind: "DESKTOP",
   },
   {
@@ -440,9 +399,9 @@ export const projects: Project[] = [
       "Tauri + React + TypeScript point-of-sale desktop app with the same CI/CD release pipeline for Windows and Linux.",
     funNote: "Inventory on your coffee counter, not a cloud you don't control.",
     tags: [
-      { name: "Tauri", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "React", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Rust", color: "bg-pastel-orange/50 text-orange-700" },
+      { name: "Tauri" },
+      { name: "React" },
+      { name: "Rust" },
     ],
     stackIcons: ["/reactjs.svg", "/typescript.svg"],
     link: "https://github.com/muhammad-shameel-ks/bakery-pos",
@@ -451,8 +410,6 @@ export const projects: Project[] = [
       "Cross-platform installers",
       "Local-first, no cloud dependency",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-yellow/20 to-pastel-orange/10",
-    iconColor: "bg-pastel-yellow/40 text-yellow-700",
     kind: "DESKTOP",
   },
   {
@@ -461,11 +418,11 @@ export const projects: Project[] = [
     subtitle: "Native mobile client for my AI agent",
     description:
       "Expo + React Native client for the Hermes agent — talk to the same agent that runs my desktop from a phone, with streaming replies and a native iOS/Android shell around it.",
-    funNote: "The agent follows me out of the house.",
+    funNote: "A mobile client for the same agent runtime used on desktop.",
     tags: [
-      { name: "React Native", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Expo", color: "bg-pastel-purple/50 text-purple-700" },
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
+      { name: "React Native" },
+      { name: "Expo" },
+      { name: "TypeScript" },
     ],
     stackIcons: ["/reactjs.svg", "/typescript.svg"],
     link: "https://github.com/muhammad-shameel-ks/hermes-mobile",
@@ -474,8 +431,6 @@ export const projects: Project[] = [
       "Talks to the Hermes agent runtime",
       "Streaming replies with native navigation",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-blue/20 to-pastel-green/10",
-    iconColor: "bg-pastel-blue/40 text-blue-600",
     kind: "APP",
     isWip: true,
   },
@@ -487,9 +442,9 @@ export const projects: Project[] = [
       "Rust daemon that dictates anywhere on Hyprland: holds the mic, streams audio to a cloud STT model and types the transcript straight into the focused window. No idle process, no browser tab.",
     funNote: "Reaching for the keyboard mid-thought kills the thought.",
     tags: [
-      { name: "Rust", color: "bg-pastel-orange/50 text-orange-700" },
-      { name: "Wayland", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Hyprland", color: "bg-pastel-purple/50 text-purple-700" },
+      { name: "Rust" },
+      { name: "Wayland" },
+      { name: "Hyprland" },
     ],
     stackIcons: ["/arch-linux.svg"],
     link: "https://github.com/muhammad-shameel-ks/sheys-stt",
@@ -498,8 +453,6 @@ export const projects: Project[] = [
       "Dictates into any focused window",
       "Cloud STT without a browser in the loop",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-orange/20 to-pastel-yellow/10",
-    iconColor: "bg-pastel-orange/40 text-orange-600",
     kind: "RUST TOOL",
   },
   {
@@ -508,10 +461,10 @@ export const projects: Project[] = [
     subtitle: "Workout tracker with a Duolingo streak habit",
     description:
       "Flutter training log with a playful, high-contrast UI. Its release pipeline runs release-please → auto-merge → tag → attached builds, so shipping a version is boring on purpose.",
-    funNote: "Making the gym feel like a streak, not a chore.",
+    funNote: "A personal training log with a release pipeline that runs on every version tag.",
     tags: [
-      { name: "Flutter", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "Dart", color: "bg-pastel-green/50 text-green-700" },
+      { name: "Flutter" },
+      { name: "Dart" },
     ],
     stackIcons: ["/flutter.svg"],
     link: "https://github.com/muhammad-shameel-ks/gymly",
@@ -520,8 +473,6 @@ export const projects: Project[] = [
       "release-please → auto-merge → tag → attach",
       "Personal training log, used while lifting",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-green/20 to-pastel-blue/10",
-    iconColor: "bg-pastel-green/40 text-green-600",
     kind: "APP",
   },
   {
@@ -530,10 +481,10 @@ export const projects: Project[] = [
     subtitle: "Named model + thinking-level profiles for Oh My Pi",
     description:
       "Fullscreen TUI that applies, snapshots and edits per-role model and reasoning-level assignments for the omp agent harness, so the right model answers the right kind of question.",
-    funNote: "Reasoning budget: spent where it earns its keep.",
+    funNote: "Named profiles for assigning the right model and reasoning level to each role.",
     tags: [
-      { name: "TypeScript", color: "bg-pastel-blue/50 text-blue-700" },
-      { name: "TUI", color: "bg-pastel-purple/50 text-purple-700" },
+      { name: "TypeScript" },
+      { name: "TUI" },
     ],
     stackIcons: ["/typescript.svg"],
     link: "https://github.com/muhammad-shameel-ks/omp-model-profiles",
@@ -542,343 +493,6 @@ export const projects: Project[] = [
       "Apply, snapshot and restore profiles",
       "Per-role model and thinking-level assignment",
     ],
-    cardBg: "bg-gradient-to-br from-pastel-purple/20 to-pastel-pink/10",
-    iconColor: "bg-pastel-purple/40 text-purple-600",
     kind: "PLUGIN",
   },
 ];
-
-/** SVG icon elements keyed by project index */
-export const projectIcons: Record<string, React.ReactNode> = {
-  "01": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2a4 4 0 00-4 4v1a3 3 0 00-3 3 3 3 0 000 6 3 3 0 003 3v1a4 4 0 008 0v-1a3 3 0 003-3 3 3 0 000-6 3 3 0 00-3-3V6a4 4 0 00-4-4z" />
-      <path d="M12 2v20" />
-    </svg>
-  ),
-  "02": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  ),
-  "03": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2l3 7 7 1-5 5 1.5 7L12 18l-6.5 4L7 15l-5-5 7-1z" />
-    </svg>
-  ),
-  "04": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M16 10a4 4 0 01-8 0" />
-    </svg>
-  ),
-  "05": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
-    </svg>
-  ),
-  "06": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-      <line x1="8" y1="21" x2="16" y2="21" />
-      <line x1="12" y1="17" x2="12" y2="21" />
-    </svg>
-  ),
-  "07": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  ),
-  "08": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
-    </svg>
-  ),
-  "09": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 3h20v14H2z" />
-      <path d="M8 21h8M12 17v4" />
-    </svg>
-  ),
-  "10": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2v20M2 12h20" />
-      <circle cx="12" cy="12" r="4" />
-      <path d="M2 2l20 20" />
-    </svg>
-  ),
-  "11": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z" />
-      <path d="M19 10v2a7 7 0 01-14 0v-2" />
-      <line x1="12" y1="19" x2="12" y2="22" />
-    </svg>
-  ),
-  "12": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M7 8h10M7 12h6" />
-    </svg>
-  ),
-  "13": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 9l9-6 9 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-      <path d="M9 22V12h6v10" />
-    </svg>
-  ),
-  "14": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 11l19-9-9 19-2-8-8-2z" />
-    </svg>
-  ),
-  "15": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="2" y="3" width="20" height="14" rx="2" />
-      <path d="M8 21h8M12 17v4" />
-    </svg>
-  ),
-  "16": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <path d="M9 17l6-6" />
-    </svg>
-  ),
-  "17": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="5" r="3" />
-      <line x1="12" y1="22" x2="12" y2="8" />
-      <path d="M5 12H2a10 10 0 0020 0h-3" />
-    </svg>
-  ),
-  "18": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <line x1="12" y1="18" x2="12" y2="18.01" />
-    </svg>
-  ),
-  "19": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-      <path d="M19 10v2a7 7 0 01-14 0v-2" />
-      <line x1="12" y1="19" x2="12" y2="23" />
-    </svg>
-  ),
-  "20": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6.5 6.5l11 11" />
-      <path d="M21 21l-1-1" />
-      <path d="M3 3l1 1" />
-      <path d="M18 22l4-4" />
-      <path d="M2 6l4-4" />
-      <path d="M3 10l7-7" />
-      <path d="M14 21l7-7" />
-    </svg>
-  ),
-  "21": (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="4" y1="21" x2="4" y2="14" />
-      <line x1="4" y1="10" x2="4" y2="3" />
-      <line x1="12" y1="21" x2="12" y2="12" />
-      <line x1="12" y1="8" x2="12" y2="3" />
-      <line x1="20" y1="21" x2="20" y2="16" />
-      <line x1="20" y1="12" x2="20" y2="3" />
-      <line x1="1" y1="14" x2="7" y2="14" />
-      <line x1="9" y1="8" x2="15" y2="8" />
-      <line x1="17" y1="16" x2="23" y2="16" />
-    </svg>
-  ),
-};

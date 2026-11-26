@@ -4,43 +4,43 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 ---
 
-<Layout title="Thanks — message received | Shameel" description="Thanks for reaching out — I reply within 12 hours, usually same day. Here’s what happens next.">
-  <main class="min-h-[70svh] px-6 md:px-12 lg:px-20 py-10">
-    <div class="max-w-3xl mx-auto">
-      <Breadcrumbs crumbs={[{label:"Home", href:"/"}, {label:"Thanks"}]} />
-      <div class="mt-12 bg-white rounded-[2rem] border border-border shadow-xl p-8 md:p-10 text-center">
-        <div class="w-20 h-20 rounded-full bg-pastel-green/60 border border-green-200 flex items-center justify-center mx-auto text-green-600 mb-6">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-fg mb-3">Message received — thank you!</h1>
-        <p class="text-fg-muted leading-relaxed max-w-xl mx-auto">
-                    I've got your hire inquiry via <span class="font-semibold text-fg">shameel.dev</span>. I reply within <span class="font-bold text-accent">12 hours</span> — usually same day. Check your inbox (and spam) for a reply from <span class="font-mono text-sm">hi@shameel.dev</span>.
-        </p>
+<Layout title="Message received — Muhammad Shameel" description="Thanks for reaching out. I reply within a day, usually sooner.">
+  <main class="container-page py-8">
+    <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Thanks" }]} />
+    <div class="mx-auto mt-16 max-w-2xl md:mt-24">
+      <div class="flex items-center gap-3">
+        <span class="flex h-7 w-7 items-center justify-center rounded-full border border-accent/50 text-accent">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 6.5"/></svg>
+        </span>
+        <span class="mono-label text-fg-muted">Message received</span>
+      </div>
 
-        <div class="mt-8 grid sm:grid-cols-3 gap-3 text-left">
-          <div class="rounded-2xl bg-surface border border-border p-4">
-            <div class="font-[Silkscreen] text-[11px] tracking-widest uppercase text-fg-faint mb-1">Step 1</div>
-            <div class="text-sm font-semibold text-fg">I read your brief</div>
-            <div class="text-xs text-fg-muted leading-snug mt-1">No bots. I read every word and check your links.</div>
-          </div>
-          <div class="rounded-2xl bg-surface border border-border p-4">
-            <div class="font-[Silkscreen] text-[11px] tracking-widest uppercase text-fg-faint mb-1">Step 2</div>
-            <div class="text-sm font-semibold text-fg">Reply with next steps</div>
-            <div class="text-xs text-fg-muted leading-snug mt-1">Clarifying questions + a first scope or call link.</div>
-          </div>
-          <div class="rounded-2xl bg-surface border border-border p-4">
-            <div class="font-[Silkscreen] text-[11px] tracking-widest uppercase text-fg-faint mb-1">Step 3</div>
-            <div class="text-sm font-semibold text-fg">We ship</div>
-            <div class="text-xs text-fg-muted leading-snug mt-1">Milestone plan, repo access, and a deployment pipeline.</div>
-          </div>
-        </div>
+      <h1 class="mt-6 font-sans text-[clamp(2.7rem,6.5vw,4.7rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-fg">
+        Thank you. <span class="font-display font-normal italic text-accent">I’ll read it properly.</span>
+      </h1>
+      <p class="mt-6 max-w-lg text-[14px] leading-[1.8] text-fg-muted">
+        Your message reached my inbox at <span class="font-mono text-[12px] text-fg">hi@shameel.dev</span>.
+        I reply within a day, usually sooner. Check spam if you do not hear back.
+      </p>
 
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-bold shadow-lg hover:bg-accent-dark transition-colors">Back to home</a>
-          <a href="/#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-fg font-semibold hover:border-accent/40 transition-colors">View work</a>
-        </div>
+      <div class="mt-12 border-t border-border pt-6">
+        <p class="mono-label text-fg-faint">What happens next</p>
+        <dl class="mt-4 space-y-4">
+          <div class="grid grid-cols-[2rem_1fr] gap-3">
+            <dt class="font-mono text-[10px] text-accent">01</dt>
+            <dd class="text-[13px] leading-relaxed text-fg-muted">I read the brief and look at the links you sent.</dd>
+          </div>
+          <div class="grid grid-cols-[2rem_1fr] gap-3">
+            <dt class="font-mono text-[10px] text-accent">02</dt>
+            <dd class="text-[13px] leading-relaxed text-fg-muted">You get a reply with clarifying questions, a scope, or a call link.</dd>
+          </div>
+        </dl>
+      </div>
 
-        <p class="text-xs text-fg-faint mt-8">Didn’t get an email? <a href="/#contact" class="underline underline-offset-4 hover:text-accent">Send again</a> or email <a href="mailto:hi@shameel.dev" class="underline underline-offset-4 hover:text-accent">hi@shameel.dev</a> directly.</p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="/" class="btn-primary">Back to home</a>
+        <a href="/#work" class="btn-secondary">View work</a>
+        <a href="mailto:hi@shameel.dev" class="text-[13px] text-fg-muted transition-colors hover:text-accent">Email directly</a>
       </div>
     </div>
   </main>

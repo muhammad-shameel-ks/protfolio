@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import SiteHeader from '../components/SiteHeader';
 
 interface Props {
 	title: string;
@@ -11,7 +12,7 @@ interface Props {
 
 const { 
 	title, 
-	description = "Software Engineer building AI-powered applications, AI agents, and automated workflows. Full-stack development from TypeScript to Supabase to deployment.",
+	description = "Agentic product engineer in Palakkad, Kerala. I build production software at SpeeHive — PALnxt — and the AI agents that work inside it. Previously KSDC.",
 	ogImage,
 	ogUrl,
 } = Astro.props;
@@ -27,6 +28,7 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f4f0e8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		
@@ -54,23 +56,19 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL} />
 		
-		<!-- Fonts preload for performance -->
+		<!-- Fonts: display serif, humanist sans, technical mono -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 		
 		<title>{title}</title>
-		
-		<!-- Cloudflare Web Analytics — enable in dashboard: barchy.online → Analytics → Web Analytics → Add site (privacy-first, no code needed) -->
-		<!-- If you prefer token injection, uncomment and set your token: -->
-		<!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN"}'></script> -->
 		
 		<!-- JSON-LD Structured Data for SEO -->
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "Person",
 			"name": SITE.name,
-			"jobTitle": "Software Engineer | AI Automation & Full-Stack Development",
+			"jobTitle": "Agentic Product Engineer",
 			"url": SITE.siteUrl,
 			"image": `${SITE.siteUrl}/og-image.png`,
 			"address": {
@@ -80,7 +78,7 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 				"addressCountry": "IN"
 			},
 			"sameAs": [SITE.github, SITE.linkedin],
-			"knowsAbout": ["AI Agents", "Tool Calling", "MCP", "Automation", "Next.js", "TypeScript", "React", "Supabase", "PostgreSQL", "Python", "Cloudflare Workers"],
+			"knowsAbout": ["Software Engineering", "TypeScript", "React", "Next.js", "Flutter", ".NET", "PostgreSQL", "AI Agents", "Tool Calling", "MCP", "Automation", "Kubernetes", "Cloudflare Workers"],
 			"contactPoint": {
 				"@type": "ContactPoint",
 				"contactType": "customer service",
@@ -89,6 +87,21 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 		})} />
 	</head>
 	<body class="bg-bg text-fg relative">
+		<SiteHeader />
 		<slot />
+		<script is:inline>
+			// Close the mobile <details> menu after choosing a link (hash links do not navigate away).
+			document.querySelectorAll("[data-site-menu]").forEach((menu) => {
+				menu.addEventListener("click", (event) => {
+					if (event.target instanceof Element && event.target.closest("a")) menu.removeAttribute("open");
+				});
+				document.addEventListener("keydown", (event) => {
+					if (event.key === "Escape" && menu.hasAttribute("open")) {
+						menu.removeAttribute("open");
+						menu.querySelector("summary")?.focus();
+					}
+				});
+			});
+		</script>
 	</body>
 </html>

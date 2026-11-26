@@ -3,20 +3,21 @@
 # https://llmstxt.org/
 
 # Site
-> Muhammad Shameel KS — Software Engineer (Agentic Engineering) from Palakkad, Kerala, India. Ships production software at SpeeHive: the PALnxt maritime maintenance platform (Flutter, .NET, React/TypeScript) plus AI agents and automated workflows — from TypeScript to Supabase to deployment.
+> Muhammad Shameel KS — agentic product engineer in Palakkad, Kerala, India. Builds production software and the AI agents that work inside it. Currently at SpeeHive, working on the PALnxt maritime maintenance platform (Flutter, .NET, React/TypeScript) and the team's Asana, Linear and Sanity agents.
 
 ## What I Do
-- AI automation & agentic workflows (OpenAI tool calling, MCP, n8n, Cloudflare Workers)
-- Full-stack web development (React, Next.js, Astro, TypeScript, Flutter)
-- Backend & API design (Node.js, Python, Supabase, PostgreSQL, MSSQL)
-- Infrastructure & self-hosting (Docker, Kubernetes, Linux, Tailscale, GitHub Actions)
+- Product engineering (React, Next.js, Astro, TypeScript, Flutter, .NET)
+- Backend & API design (Node.js, Python, Supabase, PostgreSQL, SQL Server, MySQL)
+- AI automation where it is useful (OpenAI tool calling, MCP, n8n, Cloudflare Workers)
+- Infrastructure & self-hosting (Docker, K3s, Linux, Tailscale, GitHub Actions)
 
 ## Projects
 - PALnxt (SpeeHive) — Production maritime maintenance platform: Flutter app, .NET services, React/TypeScript web console
-- Linear AI Agent — Tool-calling agent inside Linear on Cloudflare Workers
-- Asana Coding Agent — AI-powered development automation at SpeeHive
+- Linear AI Agent (SpeeHive) — Workspace agent inside Linear: reads issues, updates status, writes AgentActivity; Cloudflare Workers. Public repo is a weather/time demo of the same loop.
+- Asana Coding Agent (SpeeHive, internal) — development automation for Asana tasks; no public repo
+- Sanity spec-QA agent (SpeeHive, internal) — browser agent that checks specs for QA; no public repo
 - SpeeHive Social — Agentic AI social media planner (Flutter + Clean Architecture)
-- Scentance — Premium fragrance e-commerce, live with real revenue
+- Scentence — Premium fragrance e-commerce, live at scentenceparfum.in with real revenue
 - Stock Salt — Real-time inventory SaaS for 5 outlets
 - Office Pal — College management with anti-cheat exam seating
 - Per-Monitor Workspaces — Omarchy/Hyprland plugin, per-monitor workspace pinning

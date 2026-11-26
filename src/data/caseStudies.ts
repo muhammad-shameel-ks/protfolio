@@ -20,13 +20,13 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
-  scentance: {
-    slug: "scentance",
-    title: "Scentance",
-    subtitle: "Premium Fragrance E-commerce — live business, real revenue",
+  scentence: {
+    slug: "scentence",
+    title: "Scentence",
+    subtitle: "Premium fragrance e-commerce — live with real customers",
     projectIndex: "04",
     heroImage: "/projects/scentence.webp",
-    link: "https://scentenceparfum.com",
+    link: "https://scentenceparfum.in",
     linkLabel: "View Live Store",
     problem:
       "A fragrance retailer needed a premium, fast storefront that felt like a luxury brand — not a template. Existing Shopify themes were slow, generic, and locked them into app fees. They needed orders, inventory, and customer comms in one place without paying for five tools.",
@@ -46,7 +46,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Tailwind",
     ],
     outcome: [
-      "Live at scentenceparfum.com with real customers and paid orders — not a demo.",
+      "Live at scentenceparfum.in with real customers and paid orders.",
       "Lighthouse 98+ on performance, zero layout shift on the 3D hero.",
       "Admin handles orders without switching tools — fulfillment time cut in half (founder-reported).",
       "No vendor lock-in: owned codebase, portable Supabase backend.",
@@ -114,7 +114,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     outcome: [
       "Seating for 2000 students generated in minutes, not days — superintendent confirmed the output matched manual rules.",
       "Zero adjacent same-exam neighbors — algorithmically guaranteed, manually verified on first deployment.",
-      "Paperwork replaced; staff asked for attendance automation next (the real proof).",
+      "Paperwork replaced; staff asked for attendance automation next.",
       "Reusable for any exam schedule — not a one-off script.",
     ],
     highlights: [
@@ -203,18 +203,19 @@ export const caseStudies: Record<string, CaseStudy> = {
   "linear-ai-agent": {
     slug: "linear-ai-agent",
     title: "Linear AI Agent",
-    subtitle: "Tool-calling agent inside Linear",
+    subtitle: "Tool-calling agent inside Linear, built at SpeeHive",
     projectIndex: "02",
     heroImage: "",
     link: "https://github.com/muhammad-shameel-ks/speehive-linear-bot",
-    linkLabel: "View on GitHub",
+    linkLabel: "View the public demo on GitHub",
     problem:
-      "Teams live in Linear, but answering routine workspace questions still means switching context — looking up coordinates, weather, or local time manually and posting the result. The team needed an agent that lives inside Linear and answers from live tools, not a static prompt.",
+      "At SpeeHive the team lives in Linear, but routine workspace work still meant switching context — reading an issue, checking related work, moving its status, and posting a summary by hand. The team needed an agent that lives inside Linear, acts on the workspace through live tools, and records what it did — not a chatbot answering from a static prompt.",
     approach: [
       "Built as an OpenAI-compatible tool-calling agent deployed as a Cloudflare Worker — calls an OpenAI-compatible LLM endpoint (baseURL opencode.ai/zen/go/v1, model mimo-v2.5), zero servers, edge-hosted, auto-scales.",
       "Integrates with Linear via AgentSession webhooks: when a user prompts the agent, the Worker receives the session payload, runs the LLM tool loop, and streams AgentActivity entries back.",
-      "Tools: getCoordinates, getWeather, getTime — each hits a live API so answers are grounded, not hallucinated.",
       "Writes AgentActivity entries directly to the Linear session so responses appear inline in the workspace, not in a separate chat app.",
+      "Work version (internal to SpeeHive): adds workspace tools that read issues and update issue status, so every step the agent takes is visible in the session.",
+      "Public demo (speehive-linear-bot on GitHub): the same webhook → tool loop → AgentActivity transport, wired to weather and local-time tools only. It shows how tools plug in without touching the transport; it does not include the workspace tools.",
     ],
     stack: [
       "OpenAI",
@@ -226,33 +227,34 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     outcome: [
       "Agent responds inside Linear — no context switch, no separate bot UI.",
-      "Tool calling grounds answers in live data: coordinates, weather, and time are fetched, not guessed.",
+      "In the work version, tool calling grounds answers in the live workspace: the agent reads the issue and updates its status instead of guessing.",
       "Edge hosting means zero maintenance: deploy via Wrangler, no server to patch or scale.",
       "Clean pattern for adding more tools without changing the transport layer.",
     ],
     highlights: [
-      "OpenAI tool-calling on Cloudflare Workers",
+      "Work version reads issues and updates status in Linear",
       "Linear AgentSession webhook integration",
-      "Live tools: coordinates, weather, time",
-      "AgentActivity entries in Linear",
+      "AgentActivity entries in the session",
+      "OpenAI tool-calling on Cloudflare Workers",
     ],
   },
   "asana-coding-agent": {
     slug: "asana-coding-agent",
     title: "Asana Coding Agent",
-    subtitle: "AI-powered development automation",
+    subtitle: "Development automation for Asana tasks",
     projectIndex: "03",
     heroImage: "",
-    link: "https://github.com/muhammad-shameel-ks/asana-agent",
-    linkLabel: "View on GitHub",
+    // The work agent is internal to SpeeHive; there is no public repo to link.
+    link: "",
+    linkLabel: "",
     problem:
-      "At SpeeHive, development tasks live in Asana but turning a task into code still meant manual repo wrangling — clone, read context, edit, push, then update the task. As a Software Engineer (Agentic Engineer), I needed a way for an agent to do that loop automatically while staying tied to the Asana source of truth.",
+      "At SpeeHive, development tasks live in Asana but turning a task into code still meant manual repo wrangling — clone, read context, edit, push, then update the task. As an Agentic Product Engineer, I needed a way for an agent to do that loop automatically while staying tied to the Asana source of truth.",
     approach: [
       "Professional work at SpeeHive: built an AI agent that retrieves repositories, works on code, and automatically updates development tasks from Asana — part of an agentic development workflow where AI handles implementation and investigation.",
-      "Public MCP wiring at github.com/muhammad-shameel-ks/asana-agent connects Asana to opencode via OAuth or PAT — so AI can read tasks, search workspaces, and take actions from the editor. The repo configures the official Asana MCP Server V2 at https://mcp.asana.com/v2/mcp (remote type, OAuth option 1 / PAT option 2).",
+      "MCP wiring for Asana via OAuth or PAT, so an OpenAI-compatible agent can read tasks, search workspaces, and take actions. The work agent is internal to SpeeHive; the case study documents the workflow.",
       "Auth: OAuth flow for team use, PAT for quick local setup; both expose the same tool set through the Model Context Protocol.",
       "Keeps Asana as the system of record — the agent reads tasks and writes updates back, so the task status always reflects what the code did.",
-      "The repo ships a SpeeHive/AGENTS.md encoding the workflow: acknowledge task, clone/pull from SpeeHive/Projects/, branch, test, Conventional Commits, open PR.",
+      "An AGENTS.md encodes the workflow the agent follows: acknowledge the task, clone or pull the project, branch, test, write Conventional Commits, and open a PR.",
     ],
     stack: [
       "Python",
@@ -269,7 +271,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "No invented metrics — the value is the workflow: less context switching, faster task throughput.",
     ],
     highlights: [
-      "Built at SpeeHive as Software Engineer (Agentic Engineer)",
+      "Built at SpeeHive as Agentic Product Engineer",
       "Retrieves repos, works on code, updates Asana tasks",
       "Asana MCP wiring via OAuth/PAT",
       "Agentic development workflow",

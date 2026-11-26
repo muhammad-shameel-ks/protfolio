@@ -26,7 +26,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     subtitle: "Premium Fragrance E-commerce — live business, real revenue",
     projectIndex: "04",
     heroImage: "/projects/scentence.webp",
-    link: "https://scentenceparfum.com",
+    link: "https://scentenceparfum.in",
     linkLabel: "View Live Store",
     problem:
       "A fragrance retailer needed a premium, fast storefront that felt like a luxury brand — not a template. Existing Shopify themes were slow, generic, and locked them into app fees. They needed orders, inventory, and customer comms in one place without paying for five tools.",
@@ -46,7 +46,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Tailwind",
     ],
     outcome: [
-      "Live at scentenceparfum.com with real customers and paid orders — not a demo.",
+      "Live at scentenceparfum.in with real customers and paid orders — not a demo.",
       "Lighthouse 98+ on performance, zero layout shift on the 3D hero.",
       "Admin handles orders without switching tools — fulfillment time cut in half (founder-reported).",
       "No vendor lock-in: owned codebase, portable Supabase backend.",

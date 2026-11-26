@@ -131,7 +131,7 @@ export const projects: Project[] = [
     title: "Scentance",
     subtitle: "Premium Fragrance E-commerce",
     description:
-      "A premium fragrance e-commerce platform built for a client. Live at scentenceparfum.com with real customers and orders.",
+      "A premium fragrance e-commerce platform built for a client. Live at scentenceparfum.in with real customers and orders.",
     funNote:
       "This isn't a portfolio piece — it's a production business with real revenue.",
     tags: [
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "/supabase.svg",
       "/resend.svg",
     ],
-    link: "https://scentenceparfum.com",
+    link: "https://scentenceparfum.in",
     highlights: [
       "Live production with real customers",
       "3D interactive mesh background",

@@ -5,7 +5,7 @@ const proofs = [
   {
     value: "Scentance",
     label: "live e-commerce",
-    sub: "real revenue at scentenceparfum.com",
+    sub: "real revenue at scentenceparfum.in",
   },
   {
     value: "KSDC",

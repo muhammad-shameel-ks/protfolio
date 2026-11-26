@@ -1,103 +1,147 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
-type Tool = { name: string; desc: string; color: string; icon?: string };
+type Agent = { name: string; desc: string; icon: string; href: string };
+type Tool = { name: string; icon?: string };
+
+// Icons: dashboard-icons (homarr-labs) where available, otherwise the
+// project's own repo; Codex and Antigravity marks from lobe-icons. Stored in /public/agents.
+const agents: Agent[] = [
+  { name: "Claude Code", desc: "Anthropic's terminal agent", icon: "/agents/claude-code.svg", href: "https://claude.com/product/claude-code" },
+  { name: "Codex", desc: "OpenAI's coding agent", icon: "/agents/codex.svg", href: "https://openai.com/codex" },
+  { name: "Antigravity", desc: "Google's agent-first IDE", icon: "/agents/antigravity.svg", href: "https://antigravity.google" },
+  { name: "opencode", desc: "Open-source agent for the terminal", icon: "/agents/opencode.svg", href: "https://opencode.ai" },
+  { name: "Pi", desc: "Minimal, hackable agent toolkit", icon: "/agents/pi.svg", href: "https://github.com/earendil-works/pi" },
+  { name: "Oh My Pi", desc: "Pi with the IDE wired in", icon: "/agents/oh-my-pi.svg", href: "https://omp.sh" },
+  { name: "T3 Code", desc: "One UI for every agent, any device", icon: "/agents/t3code.png", href: "https://t3.codes" },
+  { name: "Herdr", desc: "The runtime my agents live on", icon: "/agents/herdr.svg", href: "https://herdr.dev" },
+];
 
 const groups: { label: string; tools: Tool[] }[] = [
   {
-    label: "AI & Automation",
+    label: "AI & automation",
     tools: [
-      { name: "OpenAI", desc: "Tool-calling & LLM APIs", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/openai.png" },
-      { name: "Tool Calling", desc: "Agents that call live tools", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/openai.png" },
-      { name: "MCP", desc: "Model Context Protocol", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/mcp.png" },
-      { name: "n8n", desc: "Workflow automation", color: "bg-pastel-pink/50 text-pink-600 border-pink-100/80", icon: "/n8n.svg" },
-      { name: "AI Agents", desc: "Reason + act workflows", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/openai.png" },
+      { name: "OpenAI APIs", icon: "/openai.png" },
+      { name: "MCP", icon: "/mcp.png" },
+      { name: "n8n", icon: "/n8n.svg" },
+      { name: "Tool calling" },
     ],
   },
   {
-    label: "Application Development",
+    label: "Application",
     tools: [
-      { name: "TypeScript", desc: "Typed JavaScript", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/typescript.svg" },
-      { name: "Next.js", desc: "Full-stack React framework", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/nextjs-light.svg" },
-      { name: "React", desc: "UI component library", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/reactjs.svg" },
-      { name: "Node.js", desc: "JavaScript runtime", color: "bg-pastel-green/50 text-green-600 border-green-100/80", icon: "/nodejs.svg" },
-      { name: "Python", desc: "Scripting & automation", color: "bg-pastel-yellow/50 text-yellow-700 border-yellow-100/80", icon: "/python.svg" },
-      { name: "Flutter", desc: "Cross-platform UI framework", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/flutter.svg" },
-      { name: "Astro", desc: "Content-driven sites", color: "bg-pastel-orange/50 text-orange-600 border-orange-100/80" },
+      { name: "TypeScript", icon: "/typescript.svg" },
+      { name: "React", icon: "/reactjs.svg" },
+      { name: "Next.js", icon: "/nextjs-light.svg" },
+      { name: "Node.js", icon: "/nodejs.svg" },
+      { name: "Flutter", icon: "/flutter.svg" },
+      { name: ".NET / C#" },
+      { name: "Python", icon: "/python.svg" },
+      { name: "Astro" },
     ],
   },
   {
     label: "Data",
     tools: [
-      { name: "PostgreSQL", desc: "Relational database", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/postgresql.svg" },
-      { name: "Supabase", desc: "Open-source Firebase alternative", color: "bg-pastel-green/50 text-green-600 border-green-100/80", icon: "/supabase.svg" },
-      { name: "MySQL", desc: "Relational database", color: "bg-pastel-orange/50 text-orange-600 border-orange-100/80", icon: "/mysql.png" },
-      { name: "Microsoft SQL Server", desc: "MSSQL — govt systems", color: "bg-pastel-orange/50 text-orange-600 border-orange-100/80", icon: "/microsoft-sql-server.svg" },
-      { name: "PocketBase", desc: "Realtime lightweight backend", color: "bg-pastel-green/50 text-green-600 border-green-100/80", icon: "/pocketbase.png" },
+      { name: "PostgreSQL", icon: "/postgresql.svg" },
+      { name: "Supabase", icon: "/supabase.svg" },
+      { name: "SQL Server", icon: "/microsoft-sql-server.svg" },
+      { name: "MySQL", icon: "/mysql.png" },
+      { name: "PocketBase", icon: "/pocketbase.png" },
     ],
   },
   {
     label: "Infrastructure",
     tools: [
-      { name: "Docker", desc: "Container platform", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/docker-engine.svg" },
-      { name: "Cloudflare Workers", desc: "Edge hosting", color: "bg-pastel-orange/50 text-orange-600 border-orange-100/80", icon: "/cloudflare.svg" },
-      { name: "GitHub Actions", desc: "CI/CD pipelines", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/githubactions-light.svg" },
-      { name: "Kubernetes", desc: "Container orchestration", color: "bg-pastel-purple/50 text-purple-600 border-purple-100/80", icon: "/kubernetes.svg" },
-      { name: "Linux", desc: "Operating system", color: "bg-pastel-blue/50 text-blue-600 border-blue-100/80", icon: "/linux.svg" },
-      { name: "Tailscale", desc: "Zero-trust VPN", color: "bg-pastel-green/50 text-green-600 border-green-100/80", icon: "/tailscale.png" },
+      { name: "Docker", icon: "/docker-engine.svg" },
+      { name: "Kubernetes (K3s)", icon: "/kubernetes.svg" },
+      { name: "GitHub Actions", icon: "/githubactions-light.svg" },
+      { name: "Cloudflare Workers", icon: "/cloudflare.svg" },
+      { name: "Tailscale", icon: "/tailscale.png" },
+      { name: "Linux", icon: "/linux.svg" },
     ],
   },
 ];
 
 export default function TechStack() {
   return (
-    <div id="stack" className="py-20 md:py-28 overflow-hidden relative">
-      {/* Decorative blobs — muted */}
-      <div className="absolute top-0 left-1/4 w-64 h-64 rounded-full bg-pastel-orange/12 blur-[100px]" />
-      <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-pastel-purple/12 blur-[80px]" />
-
-      {/* Section label */}
-      <div className="flex items-center justify-center gap-3 mb-10">
-        <motion.div
-          whileHover={{ rotate: -8 }}
-          className="w-10 h-10 rounded-xl bg-pastel-blue/40 flex items-center justify-center text-blue-500 shrink-0"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-          </svg>
-        </motion.div>
-        <span className="font-[Silkscreen] text-[18px] text-accent tracking-widest uppercase">
-          The Stack
-        </span>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 space-y-8">
-        {groups.map((group) => (
-          <div key={group.label}>
-            <h3 className="font-[Silkscreen] text-[11px] tracking-widest uppercase text-fg-faint mb-3 text-center">
-              {group.label}
-            </h3>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              {group.tools.map((tool) => (
-                <div key={tool.name} className="relative group">
-                  <motion.span
-                    whileHover={{ scale: 1.08, y: -3 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className={`inline-flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-full border shrink-0 cursor-default ${tool.color}`}
-                  >
-                    {tool.icon && <img src={tool.icon} alt="" className="w-4 h-4 object-contain" />}
-                    {tool.name}
-                  </motion.span>
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 rounded-lg bg-fg text-white text-xs font-medium whitespace-nowrap opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none z-20">
-                    {tool.desc}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-fg" />
-                  </div>
-                </div>
-              ))}
-            </div>
+    <section id="stack" className="px-6 md:px-12 lg:px-20 py-20 md:py-28">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-12 gap-6 md:gap-10 items-end mb-10 md:mb-12">
+          <div className="md:col-span-7">
+            <span className="font-[Silkscreen] text-[12px] tracking-widest uppercase text-accent">
+              The stack
+            </span>
+            <h2 className="text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.08] text-fg mt-3">
+              Tools I reach for.
+            </h2>
           </div>
-        ))}
+          <p className="md:col-span-5 text-fg-muted text-base font-light leading-relaxed">
+            The agents I write code with, and the stack I ship on.
+          </p>
+        </div>
+
+        {/* Coding agents */}
+        <div className="rounded-2xl bg-[#151413] text-zinc-100 p-5 sm:p-7">
+          <div className="flex items-baseline justify-between gap-4 mb-5">
+            <h3 className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+              Coding agents
+            </h3>
+            <span className="font-mono text-[11px] text-zinc-600">{agents.length} in rotation</span>
+          </div>
+          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-xl overflow-hidden">
+            {agents.map((a, i) => (
+              <motion.li
+                key={a.name}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.04, duration: 0.4 }}
+                className="bg-[#151413] shadow-[0_0_0_1px_rgba(255,255,255,0.07)]"
+              >
+                <a
+                  href={a.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col h-full p-4 hover:bg-white/[0.04] transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className="w-10 h-10 rounded-lg bg-white/[0.06] ring-1 ring-white/10 flex items-center justify-center">
+                      <img src={a.icon} alt="" width={22} height={22} className="w-[22px] h-[22px] object-contain" loading="lazy" decoding="async" />
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-zinc-200 transition-colors" />
+                  </div>
+                  <span className="mt-4 text-sm font-medium text-zinc-100">{a.name}</span>
+                  <span className="mt-1 text-[11.5px] leading-snug text-zinc-500">{a.desc}</span>
+                </a>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Everything else */}
+        <dl className="mt-10">
+          {groups.map((g) => (
+            <div key={g.label} className="grid md:grid-cols-12 gap-3 md:gap-10 py-5 border-t border-border first:border-fg/80">
+              <dt className="md:col-span-3 font-mono text-[11px] uppercase tracking-wider text-fg-faint pt-1">
+                {g.label}
+              </dt>
+              <dd className="md:col-span-9 flex flex-wrap gap-x-6 gap-y-3">
+                {g.tools.map((t) => (
+                  <span key={t.name} className="inline-flex items-center gap-2 text-sm text-fg">
+                    {t.icon ? (
+                      <img src={t.icon} alt="" width={16} height={16} className="w-4 h-4 object-contain" loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="w-4 h-4 rounded-[4px] border border-border-dark" aria-hidden="true" />
+                    )}
+                    {t.name}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </div>
+    </section>
   );
 }

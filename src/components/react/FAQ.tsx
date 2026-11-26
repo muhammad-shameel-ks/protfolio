@@ -13,7 +13,7 @@ export const HIRE_FAQS: FAQItem[] = [
   },
   {
     q: "How do you use AI in your workflow?",
-    a: "AI doesn't replace me — it makes me dangerous. I use AI as an engineering multiplier: agents that call tools, interact with APIs, and reason over context to handle repetitive implementation and investigation. I focus on architecture, product decisions, debugging, and shipping. Agentic development, tool calling, API integration, workflow automation — that's the stack.",
+    a: "Agentically. I run Claude Code, Codex, opencode and Pi side by side (inside Herdr) for scaffolding, investigation and first drafts. I set the architecture, review every diff and debug what the agents get wrong. An agent can open a pull request; only I merge it. The agents I build for teams work the same way: tool calling against real APIs, with a person signing off on anything that matters.",
   },
   {
     q: "What's the Asana Coding Agent?",

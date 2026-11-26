@@ -21,7 +21,7 @@ export default function SectionHeading({
     <div className={className}>
       <div className="flex items-baseline justify-between gap-6 border-b border-border pb-3.5">
         <div className="flex items-baseline gap-3.5">
-          <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-accent">
+          <span className="font-mono text-[13px] font-medium tracking-[0.16em] text-accent">
             {number}
           </span>
           <span className="mono-label text-fg-muted">{eyebrow}</span>

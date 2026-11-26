@@ -22,7 +22,7 @@ export default function MoreWork() {
           href="https://github.com/muhammad-shameel-ks"
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-accent md:text-[12px]"
+          className="group inline-flex items-center gap-1.5 font-mono text-[13px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:text-accent"
         >
           All repositories
           <svg
@@ -58,13 +58,13 @@ export default function MoreWork() {
                 href={slug ? `/projects/${slug}` : project.link}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noreferrer" : undefined}
-                className="group flex items-baseline justify-between gap-4 py-3.5"
+                className="group flex items-baseline justify-between gap-4 py-3 md:py-3.5"
               >
                 <span className="min-w-0">
                   <span className="text-[13.5px] font-medium text-fg transition-colors group-hover:text-accent">
                     {project.title}
                   </span>
-                  <span className="ml-2 hidden font-mono text-[11.5px] uppercase tracking-[0.1em] text-fg-faint sm:inline">
+                  <span className="ml-2 hidden font-mono text-[13px] uppercase tracking-[0.1em] text-fg-faint sm:inline">
                     {project.kind ?? "Project"}
                   </span>
                 </span>

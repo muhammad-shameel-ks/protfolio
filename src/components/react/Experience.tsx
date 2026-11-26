@@ -57,7 +57,7 @@ export default function Experience() {
           <a
             href={SITE.resumePath}
             download={SITE.resumeFilename}
-            className="group inline-flex shrink-0 items-center gap-2 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-accent md:mb-1"
+            className="group inline-flex shrink-0 items-center gap-2 pb-1 font-mono text-[13px] uppercase tracking-[0.14em] text-fg-muted transition-colors hover:text-accent md:mb-1"
           >
             Full résumé (PDF)
             <svg
@@ -86,7 +86,7 @@ export default function Experience() {
               className="grid gap-5 border-t border-border py-8 md:grid-cols-12 md:gap-8 md:py-11"
             >
               <div className="md:col-span-3">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted">
+                <div className="flex items-center gap-2 font-mono text-[13px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted">
                   {job.period}
                   {job.current && (
                     <>
@@ -98,7 +98,7 @@ export default function Experience() {
                     </>
                   )}
                 </div>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-faint">
+                <p className="mt-1 font-mono text-[13px] uppercase tracking-[0.08em] text-fg-faint">
                   {job.location}
                 </p>
               </div>
@@ -133,10 +133,10 @@ export default function Experience() {
 
           <article className="grid gap-5 border-t border-border py-7 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-3">
-              <p className="font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted">
+              <p className="font-mono text-[13px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted">
                 {EDUCATION.period}
               </p>
-              <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-faint">
+              <p className="mt-1 font-mono text-[13px] uppercase tracking-[0.08em] text-fg-faint">
                 {EDUCATION.detail}
               </p>
             </div>

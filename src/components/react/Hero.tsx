@@ -195,14 +195,14 @@ export default function Hero() {
             </div>
             <p
               id="hero-reply-time"
-              className="hero-rise mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-faint md:text-[11.5px]"
+              className="hero-rise mt-3 font-mono text-[13px] uppercase tracking-[0.1em] text-fg-faint"
               style={{ animationDelay: "0.36s" }}
             >
               Replies within a day
             </p>
 
             <div
-              className="hero-rise mt-8 flex items-start gap-x-2 font-mono text-[11px] uppercase leading-[1.8] tracking-[0.06em] text-fg-faint md:text-[11.5px]"
+              className="hero-rise mt-8 flex items-start gap-x-2 font-mono text-[12.5px] uppercase leading-[1.8] tracking-[0.04em] text-fg-faint"
               style={{ animationDelay: "0.4s" }}
             >
               <span className="shrink-0 text-accent">Core stack</span>

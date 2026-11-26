@@ -60,10 +60,10 @@ export default function Approach() {
           {PRINCIPLES.map((principle) => (
             <li
               key={principle.number}
-              className="border-b border-border py-6 md:border-b-0 md:border-l md:px-8 md:py-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+              className="border-b border-border py-5 md:border-b-0 md:border-l md:px-8 md:py-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
             >
               <span
-                className="font-mono text-[11px] tracking-[0.12em] text-accent"
+                className="font-mono text-[13px] tracking-[0.12em] text-accent"
                 aria-hidden="true"
               >
                 {principle.number}

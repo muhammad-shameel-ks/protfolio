@@ -28,7 +28,7 @@ export default function Footer() {
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noreferrer" : undefined}
-                className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#d7cfc1] transition-colors hover:text-accent-bright"
+                className="font-mono text-[13px] uppercase tracking-[0.12em] text-[#d7cfc1] transition-colors hover:text-accent-bright"
               >
                 {link.label}
               </a>
@@ -36,7 +36,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-white/10 pt-5 text-[11px] md:flex-row md:items-center">
+        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-white/10 pt-5 text-[13px] md:flex-row md:items-center">
           <p className="text-[#8e8778]">
             © {new Date().getFullYear()} Muhammad Shameel KS
           </p>

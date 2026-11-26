@@ -54,7 +54,7 @@ function AgentLoopFigure() {
                       <path d="m9.5 1 3 3-3 3" />
                     </svg>
                   )}
-                  <span className="rounded-[2px] border border-border-dark bg-bg px-2 py-1 font-mono text-[11.5px] leading-none text-fg">
+                  <span className="rounded-[2px] border border-border-dark bg-bg px-2 py-1 font-mono text-[12.5px] leading-none text-fg">
                     {step}
                   </span>
                 </span>
@@ -138,12 +138,12 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             )}
           </div>
 
-          <p className="mt-2 font-mono text-[11.5px] uppercase leading-relaxed tracking-[0.12em] text-fg-faint md:text-[12px]">
+          <p className="mt-2 font-mono text-[13px] uppercase leading-relaxed tracking-[0.12em] text-fg-faint">
             {project.kind ? `${project.kind} · ` : ""}
             {project.subtitle}
           </p>
           {role && (
-            <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.1em] text-fg-muted md:text-[12px]">
+            <p className="mt-1 font-mono text-[13px] uppercase tracking-[0.1em] text-fg-muted">
               {role}
             </p>
           )}
@@ -158,7 +158,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             // starts a wrapped line is clipped rather than left dangling.
             <div className="mt-5 overflow-hidden">
               <ul
-                className="-ml-[1.6em] flex flex-wrap items-center gap-y-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-fg-muted md:text-[12px]"
+                className="-ml-[1.6em] flex flex-wrap items-center gap-y-1 font-mono text-[13px] uppercase tracking-[0.08em] text-fg-muted"
                 aria-label="Technologies"
               >
                 {project.tags.map((tag) => (
@@ -274,9 +274,9 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               </div>
             </a>
           ) : (
-            <div>
+            <div className="md:flex md:h-full md:flex-col">
               {project.figure === "agent-loop" && <AgentLoopFigure />}
-              <div className="border-l border-accent/60 pl-4">
+              <div className="border-l border-accent/60 pl-4 md:flex md:flex-1 md:flex-col">
                 <p className="mono-label text-fg-faint">Technical notes</p>
                 <ul className="mt-3 space-y-2.5">
                   {project.highlights
@@ -294,6 +294,14 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                       </li>
                     ))}
                 </ul>
+                {project.result && (
+                  <div className="mt-6 border-t border-border pt-4 md:mt-auto">
+                    <p className="mono-label text-accent">Result</p>
+                    <p className="mt-1.5 text-[13px] leading-[1.6] text-fg-muted">
+                      {project.result}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}

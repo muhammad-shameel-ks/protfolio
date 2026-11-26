@@ -108,10 +108,10 @@ export default function About() {
             {CAPABILITIES.map((item) => (
               <li
                 key={item.number}
-                className="border-b border-border py-6 md:border-b-0 md:border-l md:px-8 md:pb-2 md:pt-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+                className="border-b border-border py-5 md:border-b-0 md:border-l md:px-8 md:pb-2 md:pt-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.12em] text-accent">
+                  <span className="font-mono text-[13px] tracking-[0.12em] text-accent">
                     {item.number}
                   </span>
                   <h4 className="text-[15px] font-medium text-fg">

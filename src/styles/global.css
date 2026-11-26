@@ -107,7 +107,7 @@ footer :focus-visible {
   }
 
   .mono-label {
-    @apply font-mono text-[11.5px] uppercase tracking-[0.16em] md:text-[12px];
+    @apply font-mono text-[13px] uppercase tracking-[0.16em];
   }
 
   .btn-primary {
@@ -142,6 +142,9 @@ footer :focus-visible {
 }
 .site-menu[open] .site-menu-icon > span:last-child {
   transform: translateY(-4px) rotate(-45deg);
+}
+details[open] > summary .site-more-chevron {
+  transform: rotate(180deg);
 }
 .site-menu > summary:focus-visible {
   outline-offset: 4px;

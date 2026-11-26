@@ -161,7 +161,7 @@ export default function ContactForm() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="flex items-baseline gap-3.5">
-              <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-accent-bright">
+              <span className="font-mono text-[13px] font-medium tracking-[0.16em] text-accent-bright">
                 08
               </span>
               <span className="mono-label text-[#8e8778]">Contact</span>
@@ -224,7 +224,7 @@ export default function ContactForm() {
             <a
               href={SITE.resumePath}
               download={SITE.resumeFilename}
-              className="group mt-8 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#d7cfc1] transition-colors hover:border-accent-bright hover:text-accent-bright"
+              className="group mt-8 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[13px] uppercase tracking-[0.14em] text-[#d7cfc1] transition-colors hover:border-accent-bright hover:text-accent-bright"
             >
               Download résumé
               <svg
@@ -288,7 +288,7 @@ export default function ContactForm() {
                     <button
                       type="button"
                       onClick={() => setStatus("idle")}
-                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[13px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
                     >
                       Send another
                     </button>
@@ -331,7 +331,7 @@ export default function ContactForm() {
                     <button
                       type="button"
                       onClick={() => setStatus("idle")}
-                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[13px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent"
                     >
                       Try again
                     </button>
@@ -373,7 +373,7 @@ export default function ContactForm() {
                       type="button"
                       onClick={() => setStatus("idle")}
                       disabled={retryAfter > 0}
-                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                      className="mt-8 self-start border-b border-border-dark pb-1 font-mono text-[13px] uppercase tracking-[0.12em] text-fg-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {retryAfter > 0
                         ? `Try again in ${retryAfter}s`

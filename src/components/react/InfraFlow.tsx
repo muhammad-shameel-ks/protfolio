@@ -114,7 +114,7 @@ export default function InfraFlow() {
           description="Every side project ships through the same four stages: a push to GitHub, a container build, a WireGuard tunnel, and a K3s rollout on a refurbished Sony VAIO. It is not a cloud diagram — it is the runbook I actually use."
         />
 
-        <p className="mt-8 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-l border-accent/60 pl-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted md:mt-12 md:text-[12px]">
+        <p className="mt-8 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-l border-accent/60 pl-4 font-mono text-[13px] uppercase leading-relaxed tracking-[0.1em] text-fg-muted md:mt-12">
           <span className="text-fg">
             Push → build → tunnel → K3s rollout
           </span>

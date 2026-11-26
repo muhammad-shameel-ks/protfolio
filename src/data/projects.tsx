@@ -23,6 +23,8 @@ export interface Project {
   links?: { label: string; href: string }[];
   /** A static figure drawn in the right rail when there is no screenshot. */
   figure?: "agent-loop";
+  /** One-line outcome shown at the foot of the technical-notes rail (no-screenshot rows). */
+  result?: string;
 }
 
 export const projects: Project[] = [
@@ -48,6 +50,7 @@ export const projects: Project[] = [
       "Vessel-group domain in .NET/EF Core with tenant isolation",
     ],
     kind: "PRODUCTION",
+    result: "In production on vessels, used where the signal drops.",
   },
   {
     index: "01",

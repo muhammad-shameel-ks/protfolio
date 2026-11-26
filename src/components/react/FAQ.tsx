@@ -17,14 +17,6 @@ export const HIRE_FAQS: FAQItem[] = [
     a: "As part of the toolchain, not as a personality. I use agents for the repetitive middle — reading an unfamiliar codebase, drafting tests, wiring an API, chasing a failing build — and keep architecture, product decisions, debugging, and the final review. It helps most when the problem is well-defined.",
   },
   {
-    q: "What is the Asana Coding Agent?",
-    a: "An agent built for the development workflow at SpeeHive. It retrieves repositories, works on code, and updates Asana tasks automatically. It connects to Asana over MCP with OAuth or a personal access token, so the agent can read tasks and take actions. The agent is internal to SpeeHive, so there is no public repo; the case study documents the workflow.",
-  },
-  {
-    q: "What is the Linear AI Agent?",
-    a: "An agent I built at SpeeHive that lives inside Linear. It responds to AgentSession webhooks, reads issues, updates their status, and writes AgentActivity entries back to the session so every step is visible to the team. It runs as an OpenAI-compatible tool-calling loop on Cloudflare Workers. The public repo is a demo of that loop with weather and local-time tools; the workspace tools are in the internal work version. The case study and source are linked from the work section.",
-  },
-  {
     q: "Will you work with my existing stack?",
     a: "Usually, yes. I work with TypeScript, React, Next.js, Node.js, Python, Flutter, Astro, .NET, Supabase, PostgreSQL, MySQL, and SQL Server. For AI work: OpenAI tool calling, MCP, n8n, and Cloudflare Workers. If the stack is infrastructure-heavy, Docker, K3s, Tailscale, and Linux are familiar ground. If it is a genuine mismatch, I will say so early.",
   },
@@ -59,7 +51,7 @@ function FAQRow({
           aria-controls={panelId}
           className="group flex w-full items-baseline gap-4 py-5 text-left"
         >
-          <span className="w-5 shrink-0 font-mono text-[10px] tracking-[0.1em] text-fg-faint transition-colors group-hover:text-accent">
+          <span className="w-6 shrink-0 font-mono text-[13px] tracking-[0.1em] text-fg-faint transition-colors group-hover:text-accent">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="flex-1 text-[14.5px] font-medium leading-snug text-fg transition-colors group-hover:text-accent">

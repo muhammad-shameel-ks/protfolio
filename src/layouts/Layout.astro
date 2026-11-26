@@ -90,10 +90,16 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 		<SiteHeader />
 		<slot />
 		<script is:inline>
-			// Close the mobile <details> menu after choosing a link (hash links do not navigate away).
+			// Header <details> menus (mobile menu, desktop "More"): close after choosing a link
+			// (hash links do not navigate away), on Escape, and on a click outside.
 			document.querySelectorAll("[data-site-menu]").forEach((menu) => {
 				menu.addEventListener("click", (event) => {
 					if (event.target instanceof Element && event.target.closest("a")) menu.removeAttribute("open");
+				});
+				document.addEventListener("click", (event) => {
+					if (menu.hasAttribute("open") && event.target instanceof Node && !menu.contains(event.target)) {
+						menu.removeAttribute("open");
+					}
 				});
 				document.addEventListener("keydown", (event) => {
 					if (event.key === "Escape" && menu.hasAttribute("open")) {

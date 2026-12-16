@@ -15,13 +15,13 @@ export default function TopNav() {
         transition={{ delay: 0.6, duration: 0.8 }}
         className="flex items-center gap-2.5"
       >
-        <img
-          src="/favicon-96x96.png"
-          alt={SITE.name}
-          width={32}
-          height={32}
-          className="w-8 h-8 rounded-lg object-cover border border-border"
-        />
+        <a
+          href="/"
+          aria-label={`${SITE.name} — home`}
+          className="text-xl font-extrabold tracking-tight text-fg hover:text-accent transition-colors"
+        >
+          shameel<span className="text-accent">.</span>
+        </a>
       </motion.div>
       <div className="flex items-center gap-2.5">
         <motion.a

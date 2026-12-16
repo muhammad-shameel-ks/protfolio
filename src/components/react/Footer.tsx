@@ -9,11 +9,13 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left - Name & tagline */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
-              <span className="text-white text-xs font-bold font-[Silkscreen]">
-                S
-              </span>
-            </div>
+            <img
+              src="/favicon-96x96.png"
+              alt=""
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg object-cover border border-border"
+            />
             <div>
               <p className="text-sm font-semibold text-fg">{SITE.name}</p>
               <p className="text-xs text-fg-faint">{SITE.title}</p>

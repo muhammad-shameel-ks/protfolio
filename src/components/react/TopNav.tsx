@@ -15,11 +15,13 @@ export default function TopNav() {
         transition={{ delay: 0.6, duration: 0.8 }}
         className="flex items-center gap-2.5"
       >
-        <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
-          <span className="text-white text-sm font-bold font-[Silkscreen]">
-            S
-          </span>
-        </div>
+        <img
+          src="/favicon-96x96.png"
+          alt={SITE.name}
+          width={32}
+          height={32}
+          className="w-8 h-8 rounded-lg object-cover border border-border"
+        />
       </motion.div>
       <div className="flex items-center gap-2.5">
         <motion.a

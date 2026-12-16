@@ -84,22 +84,41 @@ export default function Hero() {
       {/* Top nav */}
       <TopNav />
 
-      {/* Decorative tilted cards — desktop only */}
+      {/* Watercolour portrait — wide screens only, edges faded into the page.
+          The <source media> means phones/tablets never download it. */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8, rotate: -8 }}
-        animate={{ opacity: 0.6, scale: 1, rotate: -6 }}
-        transition={{ delay: 0.4, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-[15vh] right-[5vw] w-56 h-64 rounded-3xl bg-pastel-orange/30 hidden lg:block"
-      />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-        animate={{ opacity: 0.4, scale: 1, rotate: 3 }}
-        transition={{ delay: 0.6, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-[18vh] right-[8vw] w-56 h-64 rounded-3xl bg-pastel-blue/25 hidden lg:block"
-      />
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.3, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute top-1/2 -translate-y-1/2 right-[3vw] w-[clamp(380px,34vw,580px)] pointer-events-none select-none hidden xl:block z-0"
+      >
+        <picture>
+          <source
+            media="(min-width: 1280px)"
+            type="image/webp"
+            srcSet="/hero-portrait-560.webp 560w, /hero-portrait-1120.webp 1120w"
+            sizes="clamp(380px, 34vw, 580px)"
+          />
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt={`Watercolour sketch of ${SITE.name}`}
+            width={560}
+            height={560}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-auto mix-blend-multiply"
+            style={{
+              maskImage:
+                "radial-gradient(closest-side, #000 72%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(closest-side, #000 72%, transparent 100%)",
+            }}
+          />
+        </picture>
+      </motion.div>
 
-      {/* Floating background icons */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block">
+      {/* Floating background icons — only between lg and xl; on xl the portrait takes this space */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block xl:hidden">
         {floatingIcons.map((icon, i) => (
           <FloatingIcon key={i} {...icon} />
         ))}

@@ -126,6 +126,38 @@ export default function Hero() {
 
       {/* Main content */}
       <div className="max-w-4xl relative z-10">
+        {/* Small portrait for phones/tablets — tucked top-right beside the status badge.
+            Below xl only; the <source media> keeps desktops from downloading it. */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute right-0 top-0 w-28 sm:w-36 md:w-40 pointer-events-none select-none xl:hidden"
+        >
+          <picture>
+            <source
+              media="(max-width: 1279px)"
+              type="image/webp"
+              srcSet="/hero-portrait-sm-240.webp 240w, /hero-portrait-sm-480.webp 480w"
+              sizes="(min-width: 768px) 160px, (min-width: 640px) 144px, 112px"
+            />
+            <img
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              alt=""
+              width={240}
+              height={240}
+              decoding="async"
+              className="w-full h-auto mix-blend-multiply"
+              style={{
+                maskImage:
+                  "radial-gradient(closest-side, #000 70%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(closest-side, #000 70%, transparent 100%)",
+              }}
+            />
+          </picture>
+        </motion.div>
+
         {/* Status badge */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.9 }}

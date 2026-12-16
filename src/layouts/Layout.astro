@@ -7,6 +7,12 @@ interface Props {
 	description?: string;
 	ogImage?: string;
 	ogUrl?: string;
+	/** Set on blog posts: switches og:type to "article" and adds article:* tags. */
+	article?: {
+		publishedTime: Date;
+		modifiedTime?: Date;
+		tags?: string[];
+	};
 }
 
 const { 
@@ -14,6 +20,7 @@ const {
 	description = "Software Engineer building AI-powered applications, AI agents, and automated workflows. Full-stack development from TypeScript to Supabase to deployment.",
 	ogImage,
 	ogUrl,
+	article,
 } = Astro.props;
 
 const canonicalURL = ogUrl ? new URL(ogUrl) : new URL(Astro.url.pathname, Astro.site);
@@ -39,9 +46,14 @@ const ogImageURL = ogImage ?? new URL("/og-image.png", Astro.site).toString();
 
 		<!-- AI crawler hint -->
 		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+		<link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title={`${SITE.name} — Blog`} />
 
 		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={article ? "article" : "website"} />
+		{article && <meta property="article:published_time" content={article.publishedTime.toISOString()} />}
+		{article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime.toISOString()} />}
+		{article && <meta property="article:author" content={SITE.name} />}
+		{article?.tags?.map((t) => <meta property="article:tag" content={t} />)}
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />

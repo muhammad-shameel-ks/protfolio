@@ -102,6 +102,13 @@ export default function Footer() {
             </a>
             <span className="text-border">·</span>
             <a
+              href="/blog"
+              className="hover:text-accent hover:underline underline-offset-4"
+            >
+              Blog
+            </a>
+            <span className="text-border">·</span>
+            <a
               href="/projects/scentance"
               className="hover:text-accent hover:underline underline-offset-4"
             >
